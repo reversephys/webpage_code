@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <g id="pl">
+      <path d="M2.09,48c.02-.12.13-.1.21-.12.75-.25,1.24-.31,1.98-.72,2.91-1.6,3.82-4.09,3.93-7.28.22-6.81-.08-13.79-.07-20.63.01-3.64-.37-8.27,1.06-11.65,4.24-10.05,19.44-10.1,24.05-.41.02.04.05.07.09.08l7.53,2.4c.13.04.15.22.02.28l-6.44,3.1s-.07.05-.08.1c-.08.29,0,1.16-.03,1.43-.37,5.54-4.26,10.09-9.64,11.34-3.13.73-6.17.13-9.28.37-.07,0-.14.02-.21.03s-.12.08-.12.15v21.36s-.02.08-.04.11h0s-.07.04-.11.04H2.09ZM25.57,18.13c1.22-1.21,1.84-3.19,1.86-4.87.07-7.69-9.39-9.02-11.8-2.93-.28.71-.44,1.87-.46,2.22-.16,2.23-.28,4.8-.07,6.96.02.2.03.32.27.33,0,0,7.59.89,10.2-1.7Z"/>
+      <path d="M34.33,21.12c.11,5.18.02,10.45,0,15.64,0,1.48-.08,3.1,0,4.56,0,.08.05.47.06.54.02.13.63.15.65.15l10.87-.06-3.33,6.05h-25.93l2.05-.44c6.26-1.69,10.74-7.45,11.02-13.92.1-2.26.02-4.7-.05-6.97,0-.16,0-.78.06-.93.08-.19,1.23-.98,1.49-1.21,1.2-1.06,2.4-2.43,3.1-3.88"/>
+    </g>
+    <!-- Machined nickel and the dark faces of the bevels. -->
+    <linearGradient id="lid" x1="0" y1=".3" x2="1" y2=".63">
+      <stop stop-color="#8c95a2"/>
+      <stop offset=".16" stop-color="#c2c9d1"/>
+      <stop offset=".34" stop-color="#e5e8ec"/>
+      <stop offset=".53" stop-color="#c8ced5"/>
+      <stop offset=".83" stop-color="#9ca5b0"/>
+      <stop offset=".97" stop-color="#c2cad4"/>
+      <stop offset="1" stop-color="#dbe2ea"/>
+    </linearGradient>
+    <linearGradient id="grazing" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#f7f9ff" stop-opacity=".38"/>
+      <stop offset=".36" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".86" stop-color="#152234" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f5faff" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="bevel">
+      <stop stop-color="#636d7a"/>
+      <stop offset=".1" stop-color="#fdfefe"/>
+      <stop offset=".28" stop-color="#acb5c2"/>
+      <stop offset=".39" stop-color="#fff"/>
+      <stop offset=".51" stop-color="#747c87"/>
+      <stop offset=".65" stop-color="#e7f0f9"/>
+      <stop offset=".88" stop-color="#fafcff"/>
+      <stop offset="1" stop-color="#808898"/>
+    </linearGradient>
+    <linearGradient id="shoulder" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#ccd6de"/>
+      <stop offset=".22" stop-color="#8e98a6"/>
+      <stop offset=".52" stop-color="#e4ebf3"/>
+      <stop offset=".78" stop-color="#77818f"/>
+      <stop offset=".96" stop-color="#c9d0db"/>
+    </linearGradient>
+    <linearGradient id="left-wall" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#8e98a5"/>
+      <stop offset=".22" stop-color="#525b68"/>
+      <stop offset=".49" stop-color="#727d8a"/>
+      <stop offset=".78" stop-color="#afbbc6"/>
+      <stop offset="1" stop-color="#74808f"/>
+    </linearGradient>
+    <linearGradient id="right-wall">
+      <stop stop-color="#3d4756"/>
+      <stop offset=".23" stop-color="#1d2634"/>
+      <stop offset=".5" stop-color="#394353"/>
+      <stop offset=".77" stop-color="#505c68"/>
+      <stop offset=".93" stop-color="#303541"/>
+      <stop offset="1" stop-color="#5a6470"/>
+    </linearGradient>
+    <linearGradient id="notch" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#111d2a"/><stop offset=".22" stop-color="#1f2834"/>
+      <stop offset=".61" stop-color="#101520"/><stop offset="1" stop-color="#414958"/>
+    </linearGradient>
+    <linearGradient id="corner">
+      <stop stop-color="#acb5bf"/>
+      <stop offset=".12" stop-color="#e0e3ea"/>
+      <stop offset=".2" stop-color="#8b95a5"/>
+      <stop offset=".9" stop-color="#525867"/>
+      <stop offset="1" stop-color="#929aa5"/>
+    </linearGradient>
+    <pattern id="brush" width="64" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 .5h64M0 3h64M0 5.5h64M0 11h64M0 14h64" stroke="#fff" stroke-width=".8" opacity=".5"/>
+      <path d="M0 1.5h64M0 4h64M0 7h64M0 10h64M0 12.5h64" stroke="#151b28" stroke-width=".85" opacity=".36"/>
+      <path d="M3 9h29m7 0h22M10 14h36" stroke="#fff" opacity=".45"/>
+    </pattern>
+    <linearGradient id="etch" x1="0" y1="0" x2=".66" y2="1">
+      <stop stop-color="#222e3a"/><stop offset=".54" stop-color="#4a5360"/><stop offset="1" stop-color="#282e3a"/>
+    </linearGradient>
+    <linearGradient id="nickel" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#778190"/><stop offset=".34" stop-color="#f6faff"/><stop offset=".65" stop-color="#909eb1"/><stop offset="1" stop-color="#516177"/>
+    </linearGradient>
+    <linearGradient id="capacitor" x1="0" y1="0" x2=".14" y2="1">
+      <stop stop-color="#8692a2"/><stop offset=".22" stop-color="#566473"/><stop offset=".8" stop-color="#373f51"/><stop offset="1" stop-color="#202833"/>
+    </linearGradient>
+    <radialGradient id="solder" cx=".36" cy=".2" r=".79">
+      <stop stop-color="#fcfdff"/><stop offset=".2" stop-color="#c6d1df"/><stop offset=".43" stop-color="#8895a5"/>
+      <stop offset=".7" stop-color="#333d51"/><stop offset=".89" stop-color="#111828"/><stop offset="1" stop-color="#606c81"/>
+    </radialGradient>
+    <radialGradient id="shade" r=".5">
+      <stop stop-color="#02040b" stop-opacity=".88"/>
+      <stop offset=".63" stop-color="#02040b" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#02040b" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Lithography masks and repeating memory cells. -->
+    <linearGradient id="silicon" x1="0" y1=".3" x2="1" y2=".61">
+      <stop stop-color="#4056c2"/>
+      <stop offset=".1" stop-color="#406bec"/>
+      <stop offset=".2" stop-color="#7bb7ff"/>
+      <stop offset=".36" stop-color="#5478fc"/>
+      <stop offset=".51" stop-color="#384cac"/>
+      <stop offset=".69" stop-color="#8b8cf5"/>
+      <stop offset=".77" stop-color="#867ded"/>
+      <stop offset=".88" stop-color="#377de9"/>
+      <stop offset="1" stop-color="#203892"/>
+    </linearGradient>
+    <linearGradient id="iridescence" x1=".12" y1=".96" x2=".93" y2=".1">
+      <stop stop-color="#6773ff" stop-opacity=".4"/>
+      <stop offset=".18" stop-color="#57ceff" stop-opacity=".35"/>
+      <stop offset=".23" stop-color="#94dbff" stop-opacity=".5"/>
+      <stop offset=".39" stop-color="#83abef" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#adb8ff" stop-opacity=".17"/>
+      <stop offset=".71" stop-color="#e7edff" stop-opacity=".37"/>
+      <stop offset=".77" stop-color="#caaaff" stop-opacity=".25"/>
+      <stop offset=".9" stop-color="#4f49fa" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dram" width="11" height="15" patternUnits="userSpaceOnUse">
+      <rect x=".7" y="1" width="9.6" height="13" fill="#091561" opacity=".7" stroke="#bfdfff" stroke-width=".55"/>
+      <path d="M2 2v11m2-11v11m3-11v11m2-11v11" stroke="#8bbaff" stroke-width=".65"/>
+      <path d="M1 7.5h9" stroke="#324ed0" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="bus" width="6" height="12" patternUnits="userSpaceOnUse">
+      <path d="M.5 0v12m3-12v12" stroke="#cbe8ff" stroke-width=".9" opacity=".81"/>
+      <path d="M2 0v12m3-12v12" stroke="#15216c" opacity=".6"/>
+      <path d="M0 4h6" stroke="#1f348e" stroke-width=".8"/>
+    </pattern>
+    <pattern id="tiles" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="12.6" height="12.6" fill="#0c1a65" opacity=".75"/>
+      <path d="M1 1h10v4H1Zm0 5h6v5H1Z" fill="#b3ccff" opacity=".55"/>
+      <path d="M8 7h3v5H8Z" fill="#1e4fff"/>
+    </pattern>
+    <g id="logic">
+      <path d="M0 0H68V43H53V60H0Z" fill="#111e6d" fill-opacity=".48" stroke="#c8cdff" stroke-width=".8"/>
+      <path d="M2 3H44V32H2Z" fill="url(#dram)"/>
+      <path d="M46 2H66V33H46Z" fill="url(#bus)"/>
+      <path d="M2 34H28V58H2Z" fill="url(#tiles)"/>
+      <path d="M30 35H51V58H30Z" fill="#182a93" stroke="#b2ccff" stroke-width=".8"/>
+      <path d="M33 38H48V54H33Z" fill="url(#dram)"/>
+      <path d="M54 35H66V41H54Z" fill="#a2adff"/>
+    </g>
+    <g id="die-sector">
+      <use xlink:href="#logic" x="13" y="9"/>
+      <use xlink:href="#logic" x="13" y="72" transform="translate(0 16) scale(1 .72)"/>
+      <path d="M84 9H109V87H84Z" fill="url(#tiles)" stroke="#d3eaff" stroke-width=".7"/>
+      <path d="M84 89H109V109H84Z" fill="#151f68" stroke="#728cf5" stroke-width="1"/>
+      <path d="M88 92H105V106H88Z" fill="url(#bus)"/>
+      <path d="M69 54H81V65H69ZM69 100H81V109H69Z" fill="#0f1d5b"/>
+      <path d="M70 56H80M70 59H80M70 62H80M70 102H80M70 105H80" stroke="#b3c4ff" stroke-width="1"/>
+    </g>
+    <g id="die-ports">
+      <path d="M-112 116H112" stroke="#a5bffa" stroke-width="5.6" stroke-dasharray="1.8 1.4"/>
+      <path d="M-109 116H109" stroke="#f5ffff" stroke-width="6" stroke-dasharray="4 25"/>
+    </g>
+    <!-- Graphite substrate, traces and surface-mounted components. -->
+    <linearGradient id="mask" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#283445"/><stop offset=".31" stop-color="#111927"/>
+      <stop offset=".65" stop-color="#273247"/><stop offset=".96" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="1" x2="1" y2=".35">
+      <stop stop-color="#414f64"/><stop offset=".24" stop-color="#aab8cb"/>
+      <stop offset=".55" stop-color="#61708c"/><stop offset=".94" stop-color="#7f92a7"/>
+    </linearGradient>
+    <pattern id="pads" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="2.7" fill="#7586a2"/>
+      <circle cx="4" cy="4" r="1.7" fill="#bacce0"/>
+    </pattern>
+    <pattern id="vias" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.55" fill="#101824" stroke="#90a5c0" stroke-width=".65"/>
+    </pattern>
+    <g id="smd">
+      <rect x="-10" y="-5" width="20" height="11" rx="1.3" fill="#090d17"/>
+      <rect x="-10" y="-5" width="20" height="9" rx="1.4" fill="url(#nickel)"/>
+      <rect x="-5" y="-5" width="10" height="10" rx=".8" fill="url(#capacitor)"/>
+      <path d="M-9 -4H-5M5 -4H9" stroke="#fff"/>
+    </g>
+    <g id="smd4">
+      <use xlink:href="#smd" x="-39"/>
+      <use xlink:href="#smd" x="-13"/>
+      <use xlink:href="#smd" x="13"/>
+      <use xlink:href="#smd" x="39"/>
+    </g>
+    <g id="route" fill="none" stroke-linejoin="round" stroke="currentColor">
+      <path d="M0 0v25l22 22v19l8 8"/>
+      <circle cx="31" cy="75" r="1.7" fill="#111723"/>
+    </g>
+    <g id="route4">
+      <use xlink:href="#route"/>
+      <use xlink:href="#route" x="5" y="-2"/>
+      <use xlink:href="#route" x="10" y="-4"/>
+      <use xlink:href="#route" x="15" y="-6"/>
+    </g>
+    <g id="board-side">
+      <g color="#5d7295" stroke-width="1.25" opacity=".86">
+        <use xlink:href="#route4" x="-125" y="141"/>
+        <use xlink:href="#route4" x="-105" y="133"/>
+        <use xlink:href="#route4" x="-85" y="125"/>
+        <use xlink:href="#route4" x="-125" y="141" transform="scale(-1 1)"/>
+        <use xlink:href="#route4" x="-105" y="133" transform="scale(-1 1)"/>
+        <use xlink:href="#route4" x="-85" y="125" transform="scale(-1 1)"/>
+        <path d="M-66 125v16l31 31v16m-26-63v14l31 31v18m-26-63v12l31 31v20m80-63v15L31 164v23m29-62v18L36 167v20m29-62v20L41 169v18" fill="none" stroke="currentColor"/>
+      </g>
+      <path d="M-45 130H45V142H-45ZM-47 179H47V190H-47ZM-154 193H-113V211H-154ZM112 193H152V213H112Z" fill="url(#vias)"/>
+      <path d="M-122 222H-61l9-9H51l8 8h68M-151 139v43l21 21m-27-64v46l21 21m286-67v43l-21 21m27-64v46l-21 21" fill="none" stroke="#63728f" stroke-width="1.3"/>
+      <path d="M-44 153H44M-44 162H44M-35 171H35" stroke="#667da1" stroke-dasharray="2 2" stroke-width="6"/>
+      <use xlink:href="#smd4" transform="translate(0 201) scale(1.05)"/>
+      <use xlink:href="#smd4" transform="translate(-122 171) rotate(90) scale(.56)"/>
+      <use xlink:href="#smd4" transform="translate(122 171) rotate(90) scale(.56)"/>
+      <use xlink:href="#smd4" transform="translate(0 152) scale(.7)"/>
+      <use xlink:href="#smd4" transform="translate(-187 167) scale(.67)"/>
+      <use xlink:href="#smd4" transform="translate(-187 180) scale(.67)"/>
+      <use xlink:href="#smd4" transform="translate(-187 193) scale(.67)"/>
+      <circle cx="-211" cy="211" r="8" fill="url(#nickel)"/>
+      <circle cx="-211" cy="211" r="5" fill="#141c2b"/>
+      <circle cx="-210" cy="212" r="3.4" fill="#273246"/>
+      <path d="M-193 212H-156M-112 219H-72M68 218H105M165 219H193" stroke="#a8bad1" stroke-width="4.5" stroke-dasharray="2 3"/>
+    </g>
+    <circle id="ball" cx="0" cy="0" r="5.2" fill="url(#solder)"/>
+    <g id="ball-l4">
+      <use xlink:href="#ball" x="-7.56" y="-4.9"/>
+      <use xlink:href="#ball" x="-15.12" y="-9.8"/>
+      <use xlink:href="#ball" x="-22.68" y="-14.7"/>
+      <use xlink:href="#ball" x="-30.24" y="-19.6"/>
+    </g>
+    <g id="ball-r4">
+      <use xlink:href="#ball" x="11.76" y="-3.08"/>
+      <use xlink:href="#ball" x="23.52" y="-6.16"/>
+      <use xlink:href="#ball" x="35.28" y="-9.24"/>
+      <use xlink:href="#ball" x="47.04" y="-12.32"/>
+    </g>
+    <g id="balls">
+      <use xlink:href="#ball"/>
+      <use xlink:href="#ball-l4" x="0.00" y="0.00"/>
+      <use xlink:href="#ball-r4" x="0.00" y="0.00"/>
+      <use xlink:href="#ball-l4" x="-30.24" y="-19.60"/>
+      <use xlink:href="#ball-r4" x="47.04" y="-12.32"/>
+      <use xlink:href="#ball-l4" x="-60.48" y="-39.20"/>
+      <use xlink:href="#ball-r4" x="94.08" y="-24.64"/>
+      <use xlink:href="#ball-l4" x="-90.72" y="-58.80"/>
+      <use xlink:href="#ball-r4" x="141.12" y="-36.96"/>
+      <use xlink:href="#ball-l4" x="-120.96" y="-78.40"/>
+      <use xlink:href="#ball-r4" x="188.16" y="-49.28"/>
+      <use xlink:href="#ball-l4" x="-151.20" y="-98.00"/>
+      <use xlink:href="#ball-r4" x="235.20" y="-61.60"/>
+      <use xlink:href="#ball-l4" x="-181.44" y="-117.60"/>
+      <use xlink:href="#ball-r4" x="282.24" y="-73.92"/>
+      <use xlink:href="#ball-l4" x="-211.68" y="-137.20"/>
+      <use xlink:href="#ball-r4" x="329.28" y="-86.24"/>
+    </g>
+    <path id="flange" d="M-200 -183 -200 183 -183 200 183 200 200 183 200 -183 183 -200 -183 -200Z"/>
+    <g id="flange-solid">
+      <path d="M-200 -183 -200 183 -183 200 183 200 200 183 180.38 213.52 163.38 230.52 -202.62 230.52 -219.62 213.52 -219.62 -152.48Z" fill="#202735"/>
+      <path d="M-200 -183 -200 183 -219.62 213.52 -219.62 -152.48Z" fill="url(#left-wall)"/>
+      <path d="M-200 183 -183 200 -202.62 230.52 -219.62 213.52Z" fill="url(#corner)"/>
+      <path d="M-183 200 183 200 163.38 230.52 -202.62 230.52Z" fill="url(#right-wall)"/>
+      <path d="M183 200 200 183 180.38 213.52 163.38 230.52Z" fill="url(#corner)"/>
+      <path d="M-219.62 -152.48 -219.62 213.52 -202.62 230.52 163.38 230.52 180.38 213.52" fill="none" stroke="#1b2230" stroke-width="1.45"/>
+      <use xlink:href="#flange" fill="url(#shoulder)" stroke="url(#bevel)" stroke-width="2.2"/>
+    </g>
+    <path id="plate" d="M-179 -165 -179 165 -165 179 165 179 179 165 179 -165 165 -179 -165 -179Z"/>
+    <g id="plate-solid">
+      <path d="M-179 -165 -179 165 -165 179 165 179 179 165 160.69 193.49 146.69 207.49 -183.31 207.49 -197.31 193.49 -197.31 -136.51Z" fill="#202735"/>
+      <path d="M-179 -165 -179 165 -197.31 193.49 -197.31 -136.51Z" fill="url(#left-wall)"/>
+      <path d="M-179 165 -165 179 -183.31 207.49 -197.31 193.49Z" fill="url(#corner)"/>
+      <path d="M-165 179 165 179 146.69 207.49 -183.31 207.49Z" fill="url(#right-wall)"/>
+      <path d="M165 179 179 165 160.69 193.49 146.69 207.49Z" fill="url(#corner)"/>
+      <path d="M-197.31 -136.51 -197.31 193.49 -183.31 207.49 146.69 207.49 160.69 193.49" fill="none" stroke="#525c6a" stroke-width="1.45"/>
+      <use xlink:href="#plate" fill="url(#lid)" stroke="url(#bevel)" stroke-width="2.2"/>
+    </g>
+    <path id="die" d="M-128 -122 -128 122 -122 128 122 128 128 122 128 -122 122 -128 -122 -128Z"/>
+    <g id="die-solid">
+      <path d="M-128 -122 -128 122 -122 128 122 128 128 122 113.61 144.38 107.61 150.38 -136.39 150.38 -142.39 144.38 -142.39 -99.62Z" fill="#202735"/>
+      <path d="M-128 -122 -128 122 -142.39 144.38 -142.39 -99.62Z" fill="url(#left-wall)"/>
+      <path d="M-128 122 -122 128 -136.39 150.38 -142.39 144.38Z" fill="url(#corner)"/>
+      <path d="M-122 128 122 128 107.61 150.38 -136.39 150.38Z" fill="url(#right-wall)"/>
+      <path d="M122 128 128 122 113.61 144.38 107.61 150.38Z" fill="url(#corner)"/>
+      <path d="M-142.39 -99.62 -142.39 144.38 -136.39 150.38 107.61 150.38 113.61 144.38" fill="none" stroke="#758bd0" stroke-width="1.45"/>
+      <use xlink:href="#die" fill="#162239" stroke="url(#bevel)" stroke-width="2.2"/>
+    </g>
+    <path id="pcb" d="M-234 -224 -234 224 -224 234 224 234 234 224 234 -224 224 -234 -224 -234Z"/>
+    <g id="pcb-solid">
+      <path d="M-234 -224 -234 224 -224 234 224 234 234 224 219.61 246.38 209.61 256.38 -238.39 256.38 -248.39 246.38 -248.39 -201.62Z" fill="#202735"/>
+      <path d="M-234 -224 -234 224 -248.39 246.38 -248.39 -201.62Z" fill="#24334a"/>
+      <path d="M-234 224 -224 234 -238.39 256.38 -248.39 246.38Z" fill="#435069"/>
+      <path d="M-224 234 224 234 209.61 256.38 -238.39 256.38Z" fill="#172236"/>
+      <path d="M224 234 234 224 219.61 246.38 209.61 256.38Z" fill="#435069"/>
+      <path d="M-248.39 -201.62 -248.39 246.38 -238.39 256.38 209.61 256.38 219.61 246.38" fill="none" stroke="#6c7b96" stroke-width="1.45"/>
+      <use xlink:href="#pcb" fill="url(#mask)" stroke="url(#rim)" stroke-width="2.2"/>
+    </g>
+  </defs>
+
+  <!-- Base and ball grid. -->
+  <ellipse cx="400" cy="698" rx="310" ry="88" fill="url(#shade)" opacity=".7"/>
+  <use xlink:href="#balls" transform="translate(337 704)" opacity=".65"/>
+  <use xlink:href="#balls" transform="translate(333 712)"/>
+  <g transform="matrix(.84 -.22 .54 .35 400 566)">
+    <use xlink:href="#pcb-solid"/>
+    <path d="M-239 -217V232L-229 242H219" fill="none" stroke="#596e8a" opacity=".75"/>
+    <path d="M-244 -209V240L-234 250H214" fill="none" stroke="#0c1423" stroke-width="3"/>
+    <use xlink:href="#pcb" transform="scale(.975)" stroke="#8598b2" fill="none" stroke-width="1.2"/>
+    <use xlink:href="#pcb" transform="scale(.964)" stroke="#65758c" fill="none" stroke-width="2" stroke-dasharray="2 7"/>
+    <use xlink:href="#board-side"/>
+    <use xlink:href="#board-side" transform="rotate(90)"/>
+    <use xlink:href="#board-side" transform="rotate(180)"/>
+    <use xlink:href="#board-side" transform="rotate(270)"/>
+    <rect x="-138" y="-138" width="276" height="276" rx="4" fill="#0d1422" stroke="#70819c" stroke-width="2"/>
+    <use xlink:href="#die" stroke="url(#nickel)" stroke-width="3" fill="url(#pads)"/>
+    <path d="M-108 -120H108L120 -108V108L108 120H-108L-120 108V-108Z" stroke="#a4badf" stroke-width="1.5" fill="none"/>
+    <rect x="-83" y="-83" width="166" height="166" rx="6" fill="#101829" stroke="#43536d" stroke-width="3"/>
+    <rect x="-78" y="-78" width="156" height="156" rx="3" fill="url(#vias)"/>
+    <ellipse cx="27" cy="-36" rx="227" ry="236" fill="url(#shade)" opacity=".9"/>
+    <path d="M-222 178V192H-208Z" fill="#c1d0e3"/>
+  </g>
+
+  <!-- Exposed silicon. -->
+  <g transform="matrix(.84 -.22 .54 .35 400 402)">
+    <use xlink:href="#die-solid"/>
+    <path d="M-132 -116V128L-126 134H118" stroke="#9ea9ff" opacity=".68" stroke-width="1.7" fill="none"/>
+    <use xlink:href="#die" transform="scale(.955)" fill="url(#silicon)" stroke="#bcc6ff" stroke-width="1.6"/>
+    <rect x="-110" y="-110" width="220" height="220" fill="none" stroke="#d1e1ff" stroke-width="1"/>
+    <use xlink:href="#die-sector"/>
+    <use xlink:href="#die-sector" transform="scale(-1 1)"/>
+    <use xlink:href="#die-sector" transform="scale(1 -1)"/>
+    <use xlink:href="#die-sector" transform="scale(-1 -1)"/>
+    <rect x="-110" y="-6" width="220" height="12" fill="url(#bus)"/>
+    <rect x="-10" y="-110" width="20" height="220" fill="url(#bus)" stroke="#c5dfff" stroke-width=".8"/>
+    <rect x="-8" y="-12" width="16" height="24" fill="#253197" stroke="#abb7ff" stroke-width="2"/>
+    <use xlink:href="#die-ports"/>
+    <use xlink:href="#die-ports" transform="rotate(90)"/>
+    <use xlink:href="#die-ports" transform="rotate(180)"/>
+    <use xlink:href="#die-ports" transform="rotate(270)"/>
+    <use xlink:href="#die" transform="scale(.96)" fill="url(#iridescence)"/>
+    <path d="M-128 -122V122L-122 128H122" stroke="#e1efff" stroke-width="1.6" fill="none"/>
+  </g>
+
+  <!-- Nickel lid. -->
+  <g transform="matrix(.84 -.22 .54 .35 400 200)">
+    <use xlink:href="#flange-solid"/>
+    <path d="M-215 -159V207L-198 224H168" fill="none" stroke="#14202c" stroke-width="2"/>
+    <path d="M-211 -166V200L-194 217H172" fill="none" stroke="#c5d6e5" stroke-width="1.6" opacity=".35"/>
+    <path d="M-200 -124v46l-19.62 30.52v-46Z M-200 78v46l-19.62 30.52v-46Z M-124 200h46l-19.62 30.52h-46Z M78 200h46l-19.62 30.52h-46Z" fill="url(#notch)" stroke="#828e9c" stroke-width="1"/>
+    <path d="M-204 -116v45M-204 86v45M-129 208h46M73 208h46" stroke="#020916" stroke-width="1.9" opacity=".8"/>
+    <path d="M-200 -124h6l6 6v34l-6 6h-6ZM-200 78h6l6 6v34l-6 6h-6ZM-124 200v-6l6-6h34l6 6v6ZM78 200v-6l6-6h34l6 6v6Z" fill="#354152" stroke="#1e2b3b" stroke-width="1.4"/>
+    <use xlink:href="#plate" transform="scale(1.033)" fill="#414b56" stroke="#e3e9ee" stroke-width="2"/>
+    <use xlink:href="#plate" transform="scale(1.016)" fill="#171c27"/>
+  </g>
+  <g transform="matrix(.84 -.22 .54 .35 400 186)">
+    <use xlink:href="#plate-solid"/>
+    <use xlink:href="#plate" fill="url(#grazing)"/>
+    <use xlink:href="#plate" fill="url(#brush)" opacity=".33"/>
+    <use xlink:href="#plate" fill="none" stroke="url(#bevel)" stroke-width="3.4"/>
+    <use xlink:href="#plate" transform="scale(.988)" fill="none" stroke="#465362" stroke-width=".85" opacity=".56"/>
+    <path d="M-176 -161V162L-162 176H162" fill="none" stroke="#fff" stroke-width="1.4" opacity=".85"/>
+    <g transform="translate(-66 -66) scale(2.75)">
+      <use xlink:href="#pl" transform="translate(-.45 .7)" fill="#fff" opacity=".78"/>
+      <use xlink:href="#pl" transform="translate(.28 -.44)" fill="#171e28"/>
+      <use xlink:href="#pl" fill="url(#etch)"/>
+      <use xlink:href="#pl" fill="url(#brush)" opacity=".19"/>
+    </g>
+    <path d="M-149 151V131L-129 151Z" fill="#e4e9ee"/>
+    <path d="M-148 149V129L-128 149Z" fill="#455366"/>
+    <circle cx="148" cy="-149" r="5.2" fill="#f8ffff"/>
+    <circle cx="149" cy="-151" r="5.2" fill="#5d6573"/>
+    <circle cx="148" cy="-149" r="3" fill="#8c95a2"/>
+  </g>
+</svg>

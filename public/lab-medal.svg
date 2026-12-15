@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Physical Lab medallion">
+<defs>
+  <path id="monogram" d="M2.09,48c.02-.12.13-.1.21-.12.75-.25,1.24-.31,1.98-.72,2.91-1.6,3.82-4.09,3.93-7.28.22-6.81-.08-13.79-.07-20.63.01-3.64-.37-8.27,1.06-11.65,4.24-10.05,19.44-10.1,24.05-.41.02.04.05.07.09.08l7.53,2.4c.13.04.15.22.02.28l-6.44,3.1s-.07.05-.08.1c-.08.29,0,1.16-.03,1.43-.37,5.54-4.26,10.09-9.64,11.34-3.13.73-6.17.13-9.28.37-.07,0-.14.02-.21.03s-.12.08-.12.15v21.36s-.02.08-.04.11h0s-.07.04-.11.04H2.09ZM25.57,18.13c1.22-1.21,1.84-3.19,1.86-4.87.07-7.69-9.39-9.02-11.8-2.93-.28.71-.44,1.87-.46,2.22-.16,2.23-.28,4.8-.07,6.96.02.2.03.32.27.33,0,0,7.59.89,10.2-1.7Z M34.33,21.12c.11,5.18.02,10.45,0,15.64,0,1.48-.08,3.1,0,4.56,0,.08.05.47.06.54.02.13.63.15.65.15l10.87-.06-3.33,6.05h-25.93l2.05-.44c6.26-1.69,10.74-7.45,11.02-13.92.1-2.26.02-4.7-.05-6.97,0-.16,0-.78.06-.93.08-.19,1.23-.98,1.49-1.21,1.2-1.06,2.4-2.43,3.1-3.88"/>
+  <radialGradient id="shade"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2="0" y2="1"><stop offset="0.000" stop-color="#404965"/><stop offset="0.111" stop-color="#98adc6"/><stop offset="0.222" stop-color="#303951"/><stop offset="0.333" stop-color="#293349"/><stop offset="0.444" stop-color="#788cad"/><stop offset="0.556" stop-color="#d6dff6"/><stop offset="0.667" stop-color="#495470"/><stop offset="0.778" stop-color="#313649"/><stop offset="0.889" stop-color="#939ab1"/><stop offset="1.000" stop-color="#384157"/></linearGradient>
+  <linearGradient id="rim" x2="0.74" y2="1"><stop offset="0.000" stop-color="#eaf6ff"/><stop offset="0.125" stop-color="#c4ccda"/><stop offset="0.250" stop-color="#606f8d"/><stop offset="0.375" stop-color="#c6d6ef"/><stop offset="0.500" stop-color="#f8ffff"/><stop offset="0.625" stop-color="#8997b0"/><stop offset="0.750" stop-color="#48516b"/><stop offset="0.875" stop-color="#9fabc3"/><stop offset="1.000" stop-color="#384160"/></linearGradient>
+  <linearGradient id="face" x2="0.92" y2="0.54"><stop offset="0.000" stop-color="#e0f0ff"/><stop offset="0.167" stop-color="#98a9c4"/><stop offset="0.333" stop-color="#f2f6ff"/><stop offset="0.500" stop-color="#93a3bd"/><stop offset="0.667" stop-color="#434f6e"/><stop offset="0.833" stop-color="#92a4c7"/><stop offset="1.000" stop-color="#dfedff"/></linearGradient>
+  <linearGradient id="inset" x2="0.36" y2="1"><stop offset="0.000" stop-color="#424c68"/><stop offset="0.250" stop-color="#212840"/><stop offset="0.500" stop-color="#919fc3"/><stop offset="0.750" stop-color="#fcffff"/><stop offset="1.000" stop-color="#e1ebf8"/></linearGradient>
+  <linearGradient id="stamp" x2="0.78" y2="0.79"><stop offset="0.000" stop-color="#75869f"/><stop offset="0.143" stop-color="#f9ffff"/><stop offset="0.286" stop-color="#e2ecff"/><stop offset="0.429" stop-color="#a0aec9"/><stop offset="0.571" stop-color="#647095"/><stop offset="0.714" stop-color="#dce7ff"/><stop offset="0.857" stop-color="#f2f9ff"/><stop offset="1.000" stop-color="#9da7cb"/></linearGradient>
+  <linearGradient id="enamel" x2="0.63" y2="0.95"><stop offset="0.000" stop-color="#0b1536"/><stop offset="0.200" stop-color="#263c86"/><stop offset="0.400" stop-color="#516ac5"/><stop offset="0.600" stop-color="#24357e"/><stop offset="0.800" stop-color="#141e4b"/><stop offset="1.000" stop-color="#293c78"/></linearGradient>
+  <pattern id="milling" width="4" height="3.8" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1.3" fill="#08132f" opacity=".8"/>
+    <path d="M0 1.7H4" stroke="#f1f6ff" stroke-width=".7" opacity=".64"/>
+  </pattern>
+  <g id="petal" stroke="#b3cdff" fill="none" stroke-width=".45">
+    <ellipse rx="26" ry="111"/><ellipse rx="26" ry="111" transform="rotate(3)"/>
+    <ellipse rx="26" ry="111" transform="rotate(6)"/><ellipse rx="26" ry="111" transform="rotate(9)"/>
+    <ellipse rx="26" ry="111" transform="rotate(12)"/>
+  </g>
+  <g id="rosette">
+    <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(15)"/>
+    <use xlink:href="#petal" transform="rotate(30)"/><use xlink:href="#petal" transform="rotate(45)"/>
+  </g>
+  <g id="mint">
+    <path d="M0-125v-10" stroke-width="2.4"/>
+    <path d="M0-127v-6" transform="rotate(3)"/><path d="M0-127v-6" transform="rotate(6)"/>
+    <path d="M0-127v-6" transform="rotate(9)"/><path d="M0-127v-6" transform="rotate(12)"/>
+  </g>
+  <g id="quarter"><use xlink:href="#mint"/><use xlink:href="#mint" transform="rotate(15)"/>
+    <use xlink:href="#mint" transform="rotate(30)"/><use xlink:href="#mint" transform="rotate(45)"/>
+    <use xlink:href="#mint" transform="rotate(60)"/><use xlink:href="#mint" transform="rotate(75)"/>
+  </g>
+  <g id="marks">
+    <use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/>
+  </g>
+  <g id="star"><path d="M0-100Q1-92 7-91Q1-90 0-82Q-1-90-7-91Q-1-92 0-100" fill="#e4efff"/></g>
+</defs>
+<ellipse cx="300" cy="361" rx="154" ry="14" fill="url(#shade)"/>
+<g transform="translate(291 194) rotate(-12) scale(.86 1)">
+  <path id="band" d="M0-152h21a152 152 0 0 1 0 304H0Z" fill="url(#edge)"/>
+  <path d="M0-152h21a152 152 0 0 1 0 304H0Z" fill="url(#milling)"/>
+  <circle r="152" fill="url(#rim)" stroke="#dee6ff" stroke-width=".65"/>
+  <circle r="146" fill="url(#inset)" stroke="#0d1845"/>
+  <circle r="143" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+  <circle r="138" stroke="url(#inset)" stroke-width="2" fill="none"/>
+  <use xlink:href="#marks" y="1" stroke="white"/>
+  <use xlink:href="#marks" stroke="#374055"/>
+  <circle r="121" fill="url(#inset)" stroke="url(#rim)" stroke-width="3"/>
+  <circle r="116" fill="url(#enamel)" stroke="#414f73" stroke-width="2"/>
+  <circle r="111" fill="none" stroke="#cde0ff" stroke-width=".7"/>
+  <g opacity=".35">
+    <use xlink:href="#rosette"/><use xlink:href="#rosette" transform="rotate(60)"/>
+    <use xlink:href="#rosette" transform="rotate(120)"/>
+  </g>
+  <circle r="82" fill="url(#enamel)" stroke="#d3e4ff" stroke-width=".7"/>
+  <circle r="79.5" fill="none" stroke="#121f50" stroke-width="1"/>
+  <use xlink:href="#star"/><use xlink:href="#star" transform="rotate(180)"/>
+  <g transform="translate(-58 -58) scale(2.42)">
+    <use xlink:href="#monogram" x="1.8" y="2" fill="#070f2f" stroke="#070f2f" stroke-width="1"/>
+    <use xlink:href="#monogram" x="1.5" y="1" fill="#4f628a" stroke="#4f628a"/>
+    <use xlink:href="#monogram" x=".7" y=".4" fill="url(#rim)" stroke="url(#rim)"/>
+    <use xlink:href="#monogram" fill="url(#stamp)" stroke="#ecf6ff" stroke-width=".4"/>
+  </g>
+</g>
+</svg>

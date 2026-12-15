@@ -1,0 +1,21 @@
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes settle {
+  from { opacity: 0; transform: translateY(13px) scale(.962); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro, .flow { --ease: cubic-bezier(.22,.76,.21,1); }
+  .intro > div > p { animation: rise .56s var(--ease) .23s backwards; }
+  .intro > div > p + p { animation-delay: .31s; }
+  .intro > div > div { animation: rise .52s var(--ease) .39s backwards; }
+  .intro > button { animation: settle .74s var(--ease) .12s backwards; }
+
+  .flow [data-enter="rise"][data-reveal="pending"]:not(:focus-within) { opacity: 0; }
+  .flow [data-enter="rise"][data-reveal="visible"] {
+    animation: rise .55s var(--ease) var(--delay) backwards;
+  }
+  .intro > div > div:focus-within, .intro > button:focus-visible,
+  .flow [data-enter="rise"][data-reveal="visible"]:focus-within { animation-delay: -1s; }
+}
