@@ -2,39 +2,27 @@
  * The knowledge map's ring (/knowledge). The ring and its two status lines
  * are built by lib/knowledge-ring.ts outside React, so they cannot carry
  * Tailwind classes: this file styles those generated elements in the site's
- * own terms (Inter for labels, the serif for a post title, the page's
+ * own terms (labels, post titles and the page's
  * foreground and background). The rest of the page uses utilities.
  *
  * Everything is scoped under .kb.
  */
 
 .kb {
-  --bg: var(--background);
-  --fg: var(--foreground);
-  --mute: #6b7280;
-  --rule: #e5e7eb;
-  /* Link ink by how far a link travels: same subject, same area, another
-     area on the same side, between the lab's own field and the others. */
-  --k0: 0.18;
-  --k1: 0.3;
-  --k2: 0.4;
-  --k3: 0.92;
+  --fg: var(--ink);
+  --mute: var(--dim);
+  --rule: var(--line);
+  /* Link strength increases with distance in the topic hierarchy. */
+  --k0: .2;
+  --k1: .32;
+  --k2: .42;
+  --k3: .9;
 }
-
-@media (prefers-color-scheme: dark) {
-  .kb {
-    --mute: #9ca3af;
-    --rule: #1f2937;
-    --k0: 0.2;
-    --k1: 0.32;
-    --k2: 0.42;
-    --k3: 0.9;
-  }
-}
+.kb [role="group"] button { border-radius: 32px; font: 500 13px/1.5 var(--text); letter-spacing: -.01em; text-transform: none; }
 
 /* ---- two status lines of fixed height: counts and a hint at rest, the
    post, tag or subject under the pointer otherwise. The ring never moves. ---- */
-.kb .ring-status { height: 5.5rem; margin-top: 2rem; }
+.kb .ring-status { height: 5rem; margin-top: 1.5rem; }
 .kb .ring-info { max-width: 40rem; margin: 0 auto; text-align: center; word-break: keep-all; }
 .kb .ring-info .l1 {
   display: flex;
@@ -43,18 +31,17 @@
   gap: 0 0.75rem;
   overflow: hidden;
   white-space: nowrap;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-family: var(--text);
+  font-size: 0.875rem;
   line-height: 1.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: -.01em;
   color: var(--mute);
 }
 /* a post title, as the lists set it */
 .kb .ring-info .l1 b {
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: var(--font-playfair-display, var(--font-playfair)), serif;
+  font-family: var(--ko);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -80,7 +67,7 @@
 
 /* ---- the ring ---- */
 /* The measuring text gets the same font, so label widths come out right. */
-.kb .ring-svg text, .kb .ring-measure text { font-family: var(--font-inter), sans-serif; }
+.kb .ring-svg text, .kb .ring-measure text { font-family: var(--text); }
 .kb .ring-arc { fill: none; stroke: var(--fg); stroke-width: 1; }
 .kb .lnk { fill: none; stroke: var(--fg); stroke-width: 1; stroke-linecap: round; }
 .kb .lnk.c0 { stroke-opacity: var(--k0); }
@@ -90,10 +77,10 @@
 
 .kb .ring-svg .note { cursor: pointer; outline: none; text-decoration: none; }
 .kb .ring-svg .note .hit { fill: transparent; }
-.kb .ring-svg .note .dot { fill: var(--fg); }
+.kb .ring-svg .note .dot { fill: var(--accent); }
 .kb .ring-svg .note .lab { fill: var(--fg); }
 /* the picked post: inverted, like the site's buttons on hover */
-.kb .ring-svg .note .inv { fill: var(--fg); opacity: 0; }
+.kb .ring-svg .note .inv { fill: var(--accent); opacity: 0; }
 .kb .ring-svg .note.hot .inv, .kb .ring-svg .note:focus-visible .inv { opacity: 1; }
 .kb .ring-svg .note.hot .lab, .kb .ring-svg .note:focus-visible .lab { fill: var(--bg); }
 
@@ -116,7 +103,7 @@
 
 /* something picked: everything else steps back */
 .kb .ring-svg.dim .lnk { stroke-opacity: 0.045; }
-.kb .ring-svg.dim .lnk.on { stroke-opacity: 1; }
+.kb .ring-svg.dim .lnk.on { stroke: var(--accent); stroke-opacity: 1; }
 .kb .ring-svg.dim .note { opacity: 0.26; }
 .kb .ring-svg.dim .note.on, .kb .ring-svg.dim .note.nb { opacity: 1; }
 .kb .ring-svg.dim .hub.on { opacity: 1; pointer-events: auto; }
@@ -134,28 +121,38 @@
 }
 
 /* pan and zoom, only when the ring has outgrown the screen */
-.kb .ringmap .zoom { display: none; position: absolute; right: 0; top: 0; z-index: 2; }
+.kb .ringmap .zoom {
+  display: none;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+}
 .kb .ringmap.zooms .zoom { display: flex; }
-.kb .ringmap.zooms .ring-svg { touch-action: none; cursor: grab; overflow: hidden; outline: 1px solid var(--rule); outline-offset: -1px; }
+.kb .ringmap.zooms .ring-svg { touch-action: none; cursor: grab; overflow: hidden; border-radius: 14px; outline: 1px solid var(--rule); outline-offset: -1px; }
 .kb .ringmap.zooms-touch .ring-svg { touch-action: pan-y; }
 .kb .ringmap .zoom button {
-  min-width: 2.25rem;
-  height: 2rem;
-  margin-left: -1px;
+  min-width: 2.375rem;
+  height: 2.375rem;
   padding: 0 0.6rem;
-  border: 1px solid var(--mute);
-  background: var(--bg);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  color: var(--mute);
+  font: 500 1.125rem var(--text);
 }
-.kb .ringmap .zoom button:hover { background: var(--fg); color: var(--bg); }
+.kb .ringmap .zoom button + button { border-left: 1px solid var(--rule); }
+.kb .ringmap .zoom [data-z="fit"] { font-size: .875rem; }
+.kb .ringmap .zoom button:hover { color: var(--fg); }
 
 /* phones: a tapped post's lines rise as a sheet from the bottom (the second
    tap opens the post); at rest they stay above the ring */
 @media (max-width: 759px) {
-  .kb .ringmap { margin: 0 -8px; }
-  .kb .ring-status { height: 4.5rem; margin-top: 1.5rem; }
+  .kb .ringmap { margin: 0; }
+  .kb .ring-status { height: 5.5rem; margin-top: 1.5rem; }
+  .kb .ring-info .l1 { font-size: .8125rem; }
+  .kb .ring-info .l1 .m { flex: initial; max-width: 100%; }
+  .kb .ring-info .l2 { text-wrap: balance; }
   .kb .ring-info.open {
     position: fixed;
     left: 0;
@@ -163,6 +160,8 @@
     bottom: 0;
     z-index: 40;
     max-width: none;
+    max-height: 65svh;
+    overflow: auto;
     margin: 0;
     padding: 1rem 3.25rem calc(1.25rem + env(safe-area-inset-bottom)) 1.5rem;
     background: var(--bg);
@@ -177,10 +176,10 @@
     margin-top: 0.75rem;
     padding-bottom: 0.15rem;
     border-bottom: 1px solid var(--fg);
-    font-family: var(--font-inter), sans-serif;
+    font-family: var(--text);
     font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: -.01em;
+    font-weight: 600;
     color: var(--fg);
   }
   .kb .ring-info.open .x { display: block; position: absolute; right: 0.5rem; top: 0.5rem; width: 2.25rem; height: 2.25rem; font-size: 1.125rem; text-align: center; color: var(--mute); }

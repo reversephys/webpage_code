@@ -70,6 +70,7 @@ export interface RingHandle {
 const NS = "http://www.w3.org/2000/svg";
 const TAU = Math.PI * 2;
 const ZERO: Pt = [0, 0];
+const countLabel = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 /* Sizes in px: fl post labels, fs subject names, fa area names, off gap from
    the ring to a label, gb/ga gaps before subject/area names, pitch the least
@@ -583,7 +584,7 @@ export function mountKnowledgeRing(root: HTMLElement, data: KnowledgeGraph, onPi
             const hw = Math.min(Math.PI * 0.9, (s.nw / 2 + 30) / r);
             const id = `kb-sp${i}`;
             el("path", { id, d: arc(r, mid - hw, mid + hw, bottom), fill: "none" }, defs);
-            const t = el("text", { class: "sub", "font-size": P.fs, tabindex: 0, role: "button", "aria-label": `${s.name} 주제 보기` }, gB);
+            const t = el("text", { class: "sub", "font-size": P.fs, tabindex: 0, role: "button", "aria-label": `Show posts on ${s.name}` }, gB);
             const tp = el("textPath", { href: `#${id}`, startOffset: "50%", "text-anchor": "middle" }, t);
             if (s.cap) {
                 const at = el("tspan", { class: "area", "letter-spacing": ".16em" }, tp);
@@ -626,7 +627,7 @@ export function mountKnowledgeRing(root: HTMLElement, data: KnowledgeGraph, onPi
                 const hw = Math.min(Math.PI * 0.9, (a.nw / 2 + 40) / rt);
                 const id = `kb-ap${i}`;
                 el("path", { id, d: arc(rt, mid - hw, mid + hw, bottom), fill: "none" }, defs);
-                const t = el("text", { class: "area", "font-size": P.fa, tabindex: 0, role: "button", "aria-label": `${a.name} 분야 보기` }, g);
+                const t = el("text", { class: "area", "font-size": P.fa, tabindex: 0, role: "button", "aria-label": `Show posts in ${a.name}` }, g);
                 const tp = el("textPath", { href: `#${id}`, startOffset: "50%", "text-anchor": "middle" }, t);
                 tp.textContent = a.name;
                 a.el = t;
@@ -723,7 +724,7 @@ export function mountKnowledgeRing(root: HTMLElement, data: KnowledgeGraph, onPi
         listen(svg!, "click", (e) => { if (Z.moved) { e.stopPropagation(); e.preventDefault(); Z.moved = false; } }, { capture: true });
         const ctl = document.createElement("div");
         ctl.className = "zoom";
-        ctl.innerHTML = '<button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="out" aria-label="축소">−</button><button type="button" data-z="fit" aria-label="전체 보기">전체</button>';
+        ctl.innerHTML = '<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit map to screen">Fit</button>';
         ctl.addEventListener("click", (e) => {
             const b = (e.target as Element).closest<HTMLButtonElement>("button");
             if (!b || !Z.on) return;
@@ -820,25 +821,25 @@ export function mountKnowledgeRing(root: HTMLElement, data: KnowledgeGraph, onPi
         box.classList.toggle("open", !!cur);
         let l1: string, l2: string, go = "";
         if (!cur) {
-            l1 = `글 ${M.notes.length} · 연결 ${M.links.length} · 태그 ${M.threads.length}`;
-            l2 = "점이나 이름을 가리키면 이어진 글만 남습니다";
+            l1 = `${countLabel(M.notes.length, "post")} · ${countLabel(M.links.length, "link")} · ${countLabel(M.threads.length, "tag")}`;
+            l2 = "Choose a topic to highlight related posts.";
         } else if (cur.kind === "note") {
             const r = cur.ref;
             l1 = `<b>${esc(r.title)}</b><span class="m">${esc(r.sub.name)}</span>`;
             l2 = esc(r.summary);
-            go = `<a class="go" href="${esc(r.url)}">글 열기 →</a>`;
+            go = `<a class="go" href="${esc(r.url)}">Read post →</a>`;
         } else if (cur.kind === "thread") {
             const r = cur.ref;
-            l1 = `<b>${esc(r.mark)}</b><span class="m">글 ${r.notes.length}</span>`;
+            l1 = `<b>${esc(r.mark)}</b><span class="m">${countLabel(r.notes.length, "post")}</span>`;
             l2 = r.notes.slice().sort((a, b) => a.u - b.u).map((n) => esc(n.short)).join(" · ");
         } else {
             const notes = cur.kind === "sub" ? cur.ref.notes : cur.ref.subs.flatMap((s) => s.notes);
             const set = new Set(notes), out = new Set<Link>();
             notes.forEach((n) => n.links.forEach((L) => { if (!set.has(L.a) || !set.has(L.b)) out.add(L); }));
-            l1 = `<b>${esc(cur.ref.name)}</b><span class="m">글 ${notes.length} · 밖으로 ${out.size}</span>`;
+            l1 = `<b>${esc(cur.ref.name)}</b><span class="m">${countLabel(notes.length, "post")} · ${countLabel(out.size, "link")} to other topics</span>`;
             l2 = notes.map((n) => esc(n.short)).join(" · ");
         }
-        const html = (cur ? '<button class="x" type="button" aria-label="닫기">×</button>' : "") +
+        const html = (cur ? '<button class="x" type="button" aria-label="Close">×</button>' : "") +
             `<p class="l1">${l1}</p><p class="l2">${l2}</p>${go}`;
         // Unchanged lines keep their nodes: on a phone the "open" link is tapped
         // while the ring is still settling focus, and a rebuilt link loses the tap.
@@ -888,7 +889,7 @@ export function mountKnowledgeRing(root: HTMLElement, data: KnowledgeGraph, onPi
     /* ----------------------------------------------------------------- boot */
     function sizeAndDraw() {
         const phone = window.innerWidth < 760;
-        const W = Math.max(280, mapEl!.clientWidth);
+        const W = Math.max(240, mapEl!.clientWidth);
         const top = mapEl!.getBoundingClientRect().top + window.scrollY;
         // fill the window under the title, but never so small that the links
         // crowd the middle: the ring may run a little past the fold

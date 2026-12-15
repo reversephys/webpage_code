@@ -10,7 +10,7 @@
  *             compared case-insensitively, and each tag belongs to one
  *             subject only.
  *
- * A post none of whose tags is listed goes to "미분류". A tag used by two or
+ * A post none of whose tags is listed goes to "Uncategorized". A tag used by two or
  * more posts also shows up on the map by itself, so nothing has to be
  * declared for that.
  */
@@ -29,10 +29,10 @@ export interface KnowledgeSubject {
 }
 
 export const KNOWLEDGE_AREAS: KnowledgeArea[] = [
-    { id: "hardware", name: "하드웨어", home: true },
-    { id: "wireless", name: "무선통신" },
-    { id: "embedded", name: "임베디드" },
-    { id: "system", name: "시스템" },
+    { id: "hardware", name: "Hardware", home: true },
+    { id: "wireless", name: "Wireless" },
+    { id: "embedded", name: "Embedded" },
+    { id: "system", name: "Systems" },
     { id: "ai", name: "AI" },
 ];
 
@@ -40,19 +40,19 @@ export const KNOWLEDGE_SUBJECTS: KnowledgeSubject[] = [
     {
         id: "fault-injection",
         area: "hardware",
-        name: "결함 주입",
+        name: "Fault injection",
         tags: ["glitching", "chipwhisperer", "phywhisperer", "yubikey", "oscilloscope"],
     },
     {
         id: "hardware-trust",
         area: "hardware",
-        name: "하드웨어 신뢰",
+        name: "Hardware trust",
         tags: ["hardware trojan", "countermeasures"],
     },
     {
         id: "cellular",
         area: "wireless",
-        name: "이동통신",
+        name: "Cellular",
         tags: [
             "5g", "5g-sa", "ocudu", "open5gs", "sdr", "mobile-network", "ran",
             "core-network", "cellular", "cellular security",
@@ -61,44 +61,44 @@ export const KNOWLEDGE_SUBJECTS: KnowledgeSubject[] = [
     {
         id: "automotive",
         area: "embedded",
-        name: "자동차",
+        name: "Automotive",
         tags: ["car-hacking", "can", "uds"],
     },
     {
         id: "consumer",
         area: "embedded",
-        name: "가전",
+        name: "Appliances",
         tags: ["smarttv"],
     },
     {
         id: "kernel",
         area: "system",
-        name: "커널",
+        name: "Kernels",
         tags: ["kernel", "linux", "lpe"],
     },
     {
         id: "browser",
         area: "system",
-        name: "브라우저",
+        name: "Browsers",
         tags: ["browser", "v8", "chrome"],
     },
     {
         id: "isolation",
         area: "system",
-        name: "격리와 TEE",
+        name: "Isolation & TEEs",
         tags: ["tee", "intel tdx", "amd sev-snp", "confidential computing", "risc-v", "pmp"],
     },
     {
         id: "ai-security",
         area: "ai",
-        name: "AI 보안",
+        name: "AI security",
         tags: ["ai security", "remote prompt execution"],
     },
 ];
 
 /** Where posts without a listed tag go. Added to the map only when needed. */
-export const UNSORTED_AREA: KnowledgeArea = { id: "etc", name: "기타" };
-export const UNSORTED_SUBJECT: KnowledgeSubject = { id: "unsorted", area: "etc", name: "미분류", tags: [] };
+export const UNSORTED_AREA: KnowledgeArea = { id: "etc", name: "Other" };
+export const UNSORTED_SUBJECT: KnowledgeSubject = { id: "unsorted", area: "etc", name: "Uncategorized", tags: [] };
 
 /** Tags that say how a post is shown, not what it is about. */
 export const META_TAGS = ["public", "pinned"];

@@ -107,7 +107,7 @@ export default function SkillsPage() {
                     </Link>
                 </div>
                 <p className="text-gray-500 dark:text-gray-400 font-sans text-sm mb-8 tracking-wide">
-                    LLM 활용에 최적화된 프롬프트와 유용한 스킬들을 쉽게 공유하기 위한 페이지입니다.
+                    Share prompts and skills for working with language models.
                 </p>
 
                 {/* Search bar */}

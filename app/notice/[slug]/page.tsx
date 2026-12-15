@@ -1,20 +1,27 @@
 import { getPostBySlug } from "@/lib/notice";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getServerUserFromCookie } from "@/lib/auth-server";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { ArticleLayout } from "@/components/ArticleLayout";
 import NoticePostActions from "@/components/NoticePostActions";
-import { CommentsList } from "@/components/CommentsList";
 import { displayTags } from "@/lib/utils";
 
 interface NoticePostPageProps {
     params: Promise<{ slug: string }>;
 }
 
+const readNotice = cache(getPostBySlug);
+
+export async function generateMetadata({ params }: NoticePostPageProps) {
+    const post = await readNotice((await params).slug);
+    const title = post?.tag.split(",").some(tag => tag.trim() === "public") ? post.title : "Notices";
+    return { title: `${title} — Physical Lab` };
+}
+
 export default async function NoticePostPage({ params }: NoticePostPageProps) {
     const { slug } = await params;
-    const post = await getPostBySlug(slug);
+    const post = await readNotice(slug);
 
     if (!post) {
         notFound();
@@ -32,56 +39,19 @@ export default async function NoticePostPage({ params }: NoticePostPageProps) {
         return (
             <main className="min-h-screen bg-background pt-32 pb-20 px-6 font-serif flex items-center justify-center">
                 <div className="text-center">
-                    <h1 className="text-2xl font-bold mb-4">Unauthorized</h1>
-                    <p className="text-gray-500 mb-6">You don't have permission to view this notice.</p>
-                    <Link href="/notice" className="underline underline-offset-4">Return to Notices</Link>
+                    <h1 className="text-2xl font-bold mb-6">You don’t have permission to read this notice.</h1>
+                    <Link href="/notice" className="underline underline-offset-4">Back to notices</Link>
                 </div>
             </main>
         );
     }
 
     return (
-        <main className="min-h-screen bg-background pt-32 pb-20 px-6 font-serif">
-            <article className="max-w-3xl mx-auto">
-                {/* Top bar: Back link + Actions */}
-                <div className="flex items-center justify-between mb-12">
-                    <Link
-                        href="/notice"
-                        className="inline-flex items-center text-sm font-sans uppercase tracking-widest text-gray-400 hover:text-foreground transition-colors group"
-                    >
-                        <ArrowLeft className="mr-2 w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                        Back to Notice
-                    </Link>
-                    <NoticePostActions slug={post.slug} />
-                </div>
-
-                {/* Post header */}
-                <header className="mb-12 text-center">
-                    <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mb-6 text-xs tracking-[0.2em] text-gray-400 uppercase font-sans">
-                        <span>{post.date}</span>
-                        {shownTags.length > 0 && (
-                            <>
-                                <span className="w-8 h-[1px] bg-gray-200 dark:bg-gray-700 hidden sm:inline-block" />
-                                <div className="flex flex-wrap gap-2">
-                                    {shownTags.map(t => (
-                                        <span key={t} className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded-sm">{t}</span>
-                                    ))}
-                                </div>
-                            </>
-                        )}
-                    </div>
-                    <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-8">
-                        {post.title}
-                    </h1>
-                </header>
-
-                {/* Markdown content */}
-                <MarkdownRenderer content={post.content || ""} />
-
-                {/* Comments section */}
-                <CommentsList postUuid={post.slug} />
-            </article>
-        </main>
+        <ArticleLayout
+            section="notice"
+            post={post}
+            tags={shownTags}
+            actions={<NoticePostActions slug={post.slug} />}
+        />
     );
 }
-

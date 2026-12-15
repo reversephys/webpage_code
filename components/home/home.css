@@ -1,0 +1,240 @@
+/* A reading surface with one animated illustration above the index. */
+.notes {
+    --rule: 1px solid var(--line);
+    width: min(1344px, 100% - var(--pad) * 2);
+    margin: 0 auto;
+    padding: var(--nav) 0 clamp(60px, 7vw, 110px);
+    min-height: 90vh;
+    font-family: var(--text);
+    letter-spacing: -.018em;
+}
+.notes button { cursor: pointer; }
+.notes svg { stroke-width: 1.65; flex-shrink: 0; }
+.notes time { font: 450 13px/1.4 var(--text); font-variant-numeric: tabular-nums; color: var(--faint); }
+.notes-mast { position: relative; display: flex; align-items: center; height: clamp(162px, 15.3vw, 234px); isolation: isolate; }
+.notes-mast h1 {
+    font: 575 min(4.45vw, 67px)/1.1 var(--disp);
+    letter-spacing: -.059em;
+    word-spacing: .025em;
+    margin-left: -.055em;
+    color: #f6f7fc;
+}
+.notes-mast canvas {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    width: 46%;
+    height: 90%;
+    mask-image: linear-gradient(90deg, transparent, #000 21%, #000 84%, transparent);
+}
+.notes-grid { display: grid; grid-template-columns: minmax(0, 1fr) 26%; gap: clamp(42px, 5.2vw, 86px); align-items: start; }
+#logs, .notes #notice { scroll-margin-top: calc(var(--nav) + 12px); }
+.notes-controls, .note-tabs, .notes-find, .notes-find button, .notes-write, .notes-open, .notes-active, .notes-more, .note-meta, .note-writer, .note-actions, .note-actions > *, .note-tags, .note-topics, .note-map, .notes-rail h2, .notes-rail h2 > a, .notes-alert {
+    display: flex;
+    align-items: center;
+}
+.notes-controls {
+    min-height: 60px;
+    gap: 12px;
+    border-bottom: var(--rule);
+}
+.note-tabs { gap: clamp(20px, 2.1vw, 34px); margin-right: auto; }
+.note-tabs button {
+    position: relative;
+    height: 60px;
+    color: var(--faint);
+    font: 610 clamp(16px, 1.22vw, 19px)/1 var(--text);
+    letter-spacing: -.035em;
+    white-space: nowrap;
+}
+.note-tabs button[aria-pressed=true], .note-tabs button:hover { color: var(--ink); }
+.note-tabs button[aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    inset: auto 0 -1px;
+    background: var(--ink);
+}
+.notes-find {
+    padding: 0 15px;
+    gap: 9px;
+    width: clamp(213px, 19vw, 273px);
+    height: 42px;
+    color: var(--dim);
+    border: var(--rule);
+    border-radius: 99px;
+}
+.notes-find:focus-within { border-color: var(--accent); }
+.notes-find input {
+    outline: none;
+    color: var(--ink);
+    font: 500 14px/1 var(--text);
+    height: 100%;
+    min-width: 0;
+    width: 100%;
+}
+.notes-find input::placeholder { color: var(--dim); }
+.notes-find button { height: 100%; justify-content: center; width: 40px; flex-shrink: 0; margin-right: -13px; color: var(--ink); }
+.notes-write {
+    justify-content: center;
+    gap: 7px;
+    background: var(--ink);
+    color: var(--bg);
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+.notes-write:hover { background: var(--accent); }
+.notes-open, .notes-mobile-filters, .notes-alert { display: none; }
+.notes-active { margin: 20px 0 2px; gap: 9px; background: #273149; color: #d1dbff; border-radius: 6px; padding: 6px 11px; font: 500 14px/1.4 var(--text); }
+
+.notes-list > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 24px;
+    align-items: center;
+    border-bottom: var(--rule);
+    padding: clamp(21px, 1.85vw, 29px) 0;
+}
+.notes-list h2 { font: 610 clamp(19px, 1.48vw, 23px)/1.4 var(--text); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.note-title::after { content: ""; position: absolute; inset: 0; }
+.note-title:is(:hover, :focus-visible) { color: var(--accent); }
+.note-meta {
+    grid-column: 1;
+    font: 480 13px/1.3 var(--text);
+    letter-spacing: -.015em;
+    min-width: 0;
+    gap: 11px;
+    pointer-events: none;
+}
+.note-writer, .note-tags button, .note-actions { position: relative; pointer-events: auto; }
+.note-writer { gap: 8px; min-width: 0; color: #d2d7e0; flex-shrink: 0; max-width: 30%; font-weight: 560; }
+.note-writer span { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+a.note-writer:hover { color: var(--accent); }
+.note-writer img { width: 23px; height: 23px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.note-meta time { display: flex; align-items: center; gap: 11px; }
+.note-meta time::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #5f6878; }
+.note-tags { gap: 12px; min-width: 0; margin-left: 6px; }
+.note-tags button {
+    font: 450 12.5px/1.5 var(--text);
+    letter-spacing: -.012em;
+    padding-block: 2px;
+    color: #9ba7bc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.note-tags button:is(:hover, :focus-visible, [aria-pressed=true]) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.note-actions { grid-column: 2; grid-row: 1 / 3; align-self: center; gap: 6px; margin-right: -9px; color: var(--faint); }
+.note-actions > * { gap: 6px; justify-content: center; min-width: 38px; min-height: 40px; padding-inline: 6px; font-size: 13px; font-weight: 500; border-radius: 8px; }
+.note-actions > *:hover { color: var(--ink); background: #ffffff0a; }
+.note-actions button[aria-pressed=true], .notes-open[aria-expanded=true] { color: var(--accent); }
+.notes-empty { padding: 90px 0; text-align: center; color: var(--dim); }
+.notes-empty button { margin-top: 16px; color: var(--accent); font-size: 14px; }
+.notes-more { margin: 30px auto 0; gap: 15px; border: var(--rule); padding: 10px 25px; border-radius: 50px; color: #d8dde5; font-size: 15px; font-weight: 520; }
+.notes-more:hover { border-color: var(--faint); }
+
+/* The topics and notices never displace the first result in the main column. */
+.notes-rail section + section { margin-top: 18px; }
+.notes-rail h2, .notes-topics-head {
+    min-height: 61px;
+    border-bottom: var(--rule);
+    font: 610 clamp(16px, 1.22vw, 19px)/1.35 var(--text);
+    letter-spacing: -.035em;
+}
+.notes-rail h2 > a { width: 100%; justify-content: space-between; min-height: 44px; }
+.notes-rail h2 svg { color: var(--dim); }
+.notes-topics-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-block: 10px; }
+.notes-topics-head h2 { min-height: auto; border: 0; }
+.notes-rail a:hover, .notes-rail h2 > a:hover svg { color: var(--accent); }
+.note-notice { display: block; padding-block: 17px; font: 525 15px/1.5 var(--text); color: #d6dce5; overflow-wrap: anywhere; }
+.note-notice + .note-notice { border-top: var(--rule); }
+.note-notice time { display: block; margin-top: 6px; font-size: 12px; }
+.note-topics { gap: 8px 7px; flex-wrap: wrap; margin-top: 18px; }
+.note-topics button {
+    border: var(--rule);
+    border-radius: 99px;
+    padding: 7px 11px;
+    font: 450 13px/1.25 var(--text);
+    letter-spacing: -.01em;
+    color: #c3cad6;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+.note-topics button:hover { border-color: var(--faint); }
+.note-topics button[aria-pressed=true] { background: #273149; color: var(--ink); border-color: #636f91; }
+.note-map { gap: 5px; min-height: 36px; color: var(--dim); font: 500 13px/1.4 var(--text); letter-spacing: -.01em; }
+@media (prefers-reduced-motion: no-preference) {
+    .notes a, .notes button { transition: color .2s, background .2s, border-color .2s; }
+}
+@media (max-width: 1120px) {
+    .notes-grid { grid-template-columns: minmax(0, 1fr) 28%; gap: 4vw; }
+    .notes-write span { display: none; }
+    .notes-write { width: 38px; padding-inline: 0; }
+    .note-actions { gap: 0; }
+    .notes-list > li { column-gap: 14px; }
+}
+@media (max-width: 880px) {
+    .notes-grid { display: block; }
+    .notes-rail { display: none; }
+    .notes-alert {
+        display: flex;
+        gap: 10px;
+        background: #ffffff09;
+        border: 1px solid #ffffff0b;
+        color: #d4d9e2;
+        border-radius: 10px;
+        padding: 11px 14px;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .notes-alert span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .notes-alert svg:first-child { color: var(--accent); }
+    .notes-alert svg:last-child { margin-left: auto; }
+    .notes-open[aria-expanded] { display: flex; width: 32px; height: 40px; justify-content: center; }
+    .notes-mobile-filters { display: block; padding: 0 0 16px; border-bottom: var(--rule); }
+    .notes-mast { height: clamp(116px, 18vw, 155px); }
+    .notes-mast canvas { height: 81%; }
+}
+
+@media (max-width: 650px) {
+    .notes-mast { height: clamp(104px, 23vw, 137px); }
+    .notes-mast h1 { font-size: 8.25vw; line-height: 1.02; }
+    .notes-mast h1 > span { display: block; }
+    .notes-mast canvas { width: 40%; height: 78%; }
+    .notes-controls { gap: 4px; min-height: 58px; }
+    .note-tabs { gap: 18px; }
+    .note-tabs button { font-size: 16px; height: 58px; }
+    .notes-find, .notes-controls[data-search=true] > :not(.notes-find) { display: none; }
+    .notes-controls[data-search=true] .notes-find { display: flex; width: 100%; height: 42px; }
+    .notes-find input { font-size: 16px; }
+    .notes-open { display: flex; width: 34px; height: 40px; justify-content: center; }
+    .notes-write { width: 32px; height: 32px; }
+    .notes-list > li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 10px; padding: 18px 0 14px; }
+    .notes-list h2 { grid-column: 1 / -1; font-size: 17.5px; font-weight: 610; }
+    .note-meta { gap: 8px; }
+    .note-writer { max-width: min(47%, 100% - 84px); gap: 6px; }
+    .note-meta time, .note-writer { font-size: 12px; }
+    .note-meta time { gap: 8px; white-space: nowrap; }
+    .note-writer img { width: 20px; height: 20px; }
+    .note-actions { grid-row: 2; }
+    .note-actions > * { min-height: 36px; }
+    .note-tags { margin-left: 2px; }
+    .note-tags button + button { display: none; }
+}
+@media (max-width: 430px) {
+    .note-tags { display: none; }
+    .notes-controls { gap: 1px; }
+    .note-tabs { gap: 13px; }
+    .note-tabs button { font-size: 15px; }
+}
+@media (max-width: 360px) {
+    .note-tabs { gap: 10px; }
+    .note-tabs button { font-size: 14px; }
+    .notes-open, .notes-open[aria-expanded] { width: 29px; }
+}

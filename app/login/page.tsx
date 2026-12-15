@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthContext";
+import { LockSculpture } from "./LockSculpture";
+import styles from "./Login.module.css";
 
 export default function LoginPage() {
     const { login, register } = useAuth();
@@ -10,11 +13,21 @@ export default function LoginPage() {
 
     const [isRegister, setIsRegister] = useState(false);
     const [username, setUsername] = useState("");
-    const [name, setName] = useState(""); // Added name state
+    const [name, setName] = useState("");
     const [password, setPassword] = useState("");
     const [passwordConfirm, setPasswordConfirm] = useState("");
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
+    const [typing, setTyping] = useState(false);
+    const idleTimer = useRef<number | undefined>(undefined);
+
+    useEffect(() => () => window.clearTimeout(idleTimer.current), []);
+
+    function onTyping() {
+        setTyping(true);
+        window.clearTimeout(idleTimer.current);
+        idleTimer.current = window.setTimeout(() => setTyping(false), 280);
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -28,13 +41,18 @@ export default function LoginPage() {
                     setSubmitting(false);
                     return;
                 }
-                await register(username, password, passwordConfirm, name); // Pass name
+                await register(username, password, passwordConfirm, name);
             } else {
                 await login(username, password);
             }
-            router.push("/");
+            const thread = new URLSearchParams(window.location.search).get("thread");
+            if (thread && /^\/(blog|notice|skills|staff)\/[^/\\?#]+$/.test(thread)) {
+                router.replace(thread + "#comments");
+            } else {
+                router.push("/");
+            }
         } catch (err: unknown) {
-            const message = err instanceof Error ? err.message : "An error occurred.";
+            const message = err instanceof Error ? err.message : "Please try again.";
             setError(message);
         } finally {
             setSubmitting(false);
@@ -42,99 +60,88 @@ export default function LoginPage() {
     };
 
     return (
-        <main className="min-h-screen bg-background pt-32 pb-20 px-6 font-serif flex items-start justify-center">
-            <div className="w-full max-w-md">
-                <h1 className="text-4xl md:text-6xl font-eczar mb-12 tracking-tight text-center">
-                    {isRegister ? "Register" : "Login"}
-                </h1>
+        <main className={styles.page}>
+            <LockSculpture typing={typing} />
+            <section className={styles.panel} aria-labelledby="account-title" data-register={isRegister}>
+                <h1 id="account-title">{isRegister ? "Sign up" : "Log in"}</h1>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} aria-busy={submitting}>
                     {isRegister && (
-                        <div>
-                            <label className="block text-xs font-sans uppercase tracking-widest text-gray-500 mb-2">
-                                Real Name
-                            </label>
+                        <label>
+                            Name
                             <input
                                 type="text"
+                                id="account-name"
+                                autoComplete="name"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 required
-                                className="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded focus:outline-none focus:border-foreground transition-colors text-base"
-                                placeholder="Enter your real name"
                             />
-                        </div>
-                    )}
-                    <div>
-                        <label className="block text-xs font-sans uppercase tracking-widest text-gray-500 mb-2">
-                            Username
                         </label>
+                    )}
+                    <label>
+                        Username
                         <input
                             type="text"
+                            id="account-username"
+                            autoCapitalize="none"
+                            autoComplete="username"
+                            spellCheck={false}
                             value={username}
+                            onInput={onTyping}
                             onChange={(e) => setUsername(e.target.value)}
                             required
-                            className="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded focus:outline-none focus:border-foreground transition-colors text-base"
-                            placeholder="Enter your username"
                         />
-                    </div>
-
-                    <div>
-                        <label className="block text-xs font-sans uppercase tracking-widest text-gray-500 mb-2">
-                            Password
-                        </label>
+                    </label>
+                    <label>
+                        Password
                         <input
                             type="password"
+                            id="account-password"
+                            autoComplete={isRegister ? "new-password" : "current-password"}
                             value={password}
+                            onInput={onTyping}
                             onChange={(e) => setPassword(e.target.value)}
                             required
-                            className="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded focus:outline-none focus:border-foreground transition-colors text-base"
-                            placeholder="Enter your password"
                         />
-                    </div>
+                    </label>
 
                     {isRegister && (
-                        <div>
-                            <label className="block text-xs font-sans uppercase tracking-widest text-gray-500 mb-2">
-                                Confirm Password
-                            </label>
+                        <label>
+                            Confirm password
                             <input
                                 type="password"
+                                id="account-passwordConfirm"
+                                autoComplete="new-password"
                                 value={passwordConfirm}
                                 onChange={(e) => setPasswordConfirm(e.target.value)}
                                 required
-                                className="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded focus:outline-none focus:border-foreground transition-colors text-base"
-                                placeholder="Confirm your password"
                             />
-                        </div>
+                        </label>
                     )}
 
-                    {error && (
-                        <p className="text-red-500 text-sm text-center">{error}</p>
-                    )}
+                    {error && <p className={styles.error} role="alert">{error}</p>}
 
-                    <button
-                        type="submit"
-                        disabled={submitting}
-                        className="w-full py-3 bg-foreground text-background font-sans uppercase tracking-widest text-sm hover:opacity-90 transition-opacity disabled:opacity-50 rounded"
-                    >
-                        {submitting ? "Processing..." : isRegister ? "Create Account" : "Sign In"}
+                    <button type="submit" disabled={submitting} className={styles.submit}>
+                        {submitting ? "Please wait…" : isRegister ? "Create account" : "Log in"}
+                        <ArrowRight size={20} aria-hidden="true" />
                     </button>
                 </form>
 
-                <div className="mt-8 text-center">
+                <p className={styles.switch}>
+                    {isRegister ? "Already have an account?" : "New to Physical Lab?"}
                     <button
+                        type="button"
+                        disabled={submitting}
                         onClick={() => {
                             setIsRegister(!isRegister);
                             setError("");
                         }}
-                        className="text-sm text-gray-500 hover:text-foreground transition-colors underline underline-offset-4"
                     >
-                        {isRegister
-                            ? "Already have an account? Sign in"
-                            : "Don't have an account? Register"}
+                        {isRegister ? "Log in" : "Sign up"}
                     </button>
-                </div>
-            </div>
+                </p>
+            </section>
         </main>
     );
 }

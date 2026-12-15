@@ -1,0 +1,212 @@
+.page {
+  width: min(100% - 2 * var(--pad), 1280px);
+  margin-inline: auto;
+  padding-top: var(--nav);
+  font-family: var(--text);
+  letter-spacing: -.022em;
+}
+
+.page [id] { scroll-margin-top: var(--nav); }
+.intro, .section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 6vw, 102px);
+}
+
+.intro { align-items: center; padding-block: clamp(28px, 4.5vw, 64px); }
+.intro h1 {
+  margin-left: -.052em;
+  font: 655 clamp(42px, 6.4vw, 94px)/1.08 var(--disp);
+  letter-spacing: -.065em;
+}
+
+.page p {
+  color: var(--dim);
+  font-size: clamp(16px, 1.28vw, 19px);
+  line-height: 1.74;
+  text-wrap: pretty;
+}
+
+.intro p { max-width: 30em; }
+.intro .tagline {
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 525;
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.intro .tagline + p { margin-top: clamp(18px, 1.65vw, 26px); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 19px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+
+.actions a:first-child { background: var(--ink); color: var(--bg); }
+.actions a:hover { border-color: var(--ink); }
+.actions a:first-child:hover { background: var(--accent); border-color: var(--accent); }
+
+.section {
+  padding-block: clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+}
+
+.section h2 + p { margin-top: 20px; max-width: 29em; }
+.signal { width: min(78%, 370px); margin-top: 40px; color: var(--accent); }
+.researchHeading { align-self: start; }
+@media (min-width: 761px) and (min-height: 480px) {
+  .researchHeading {
+    position: sticky;
+    top: calc(var(--nav) + clamp(48px, 6vw, 88px));
+  }
+}
+
+.areas li { padding-top: clamp(24px, 2.25vw, 36px); }
+.areas li:first-child { padding-top: 5px; }
+.areas h3 {
+  font-size: clamp(20px, 1.65vw, 25px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.areas p {
+  margin-top: 12px;
+  max-width: 34em;
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+.areas li::after {
+  content: "";
+  display: block;
+  margin-top: clamp(24px, 2.25vw, 36px);
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+/* Only the visible portion changes. The following sections keep their position. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .researchHeading:not([data-reveal="pending"]) .signal {
+    mask: linear-gradient(90deg, #000 42%, transparent 58%) left / 240% 100% no-repeat;
+    animation: trace .88s cubic-bezier(.3,.66,.2,1) var(--delay, .36s) backwards;
+  }
+  .areas [data-reveal="pending"] p,
+  .areas [data-reveal="pending"]::after { opacity: 0; }
+  .areas [data-reveal="visible"] p {
+    animation: unfold .62s cubic-bezier(.22,.76,.21,1) var(--delay) backwards;
+  }
+  .areas [data-reveal="visible"]::after {
+    animation: drawRule .7s cubic-bezier(.22,.76,.21,1) var(--delay) backwards;
+  }
+}
+@keyframes trace { from { mask-position: right; } }
+@keyframes unfold {
+  from { opacity: 0; clip-path: inset(0 0 100%); transform: translateY(-10px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+}
+@keyframes drawRule { from { opacity: 0; transform: scaleX(0); } }
+
+.traits { margin-top: 20px; }
+.traits li {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 1.65vw, 24px);
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.traits li:first-child { padding-top: 0; }
+.number { color: var(--accent); font: 500 13px/1 var(--mono); }
+.traits h3 {
+  font-size: clamp(18px, 1.45vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.03em;
+}
+.traits p { margin-top: 7px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.65; }
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.08;
+  width: min(100%, 550px);
+  justify-self: center;
+  background: radial-gradient(ellipse, #34426936, transparent 68%);
+  border-radius: 14px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.scene:enabled { cursor: pointer; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene:disabled canvas { background: center / 103% auto no-repeat url("/lab-processor.svg"); }
+.scene::before, .scene::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.scene::before {
+  background: radial-gradient(#a9bde924 .7px, transparent 1px) center / 17px 17px;
+  mask-image: radial-gradient(ellipse, #000 22%, transparent 70%);
+}
+.scene::after {
+  inset: 74% 10% 0;
+  background: radial-gradient(closest-side, #000d, transparent);
+}
+.scene[data-assembled="true"]::after { transform: translateY(-36%); }
+
+.toggle {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  color: #b9c2d4;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #1b202850;
+}
+
+.scene:is(:hover, :focus-visible) .toggle {
+  color: var(--ink);
+  background: #252c3b;
+  border-color: #b8c8ec75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene::after { transition: transform .55s ease; }
+  .toggle { transition: background .25s, border-color .25s, color .25s; }
+}
+
+@media (max-width: 760px) {
+  .intro, .section { grid-template-columns: 1fr; gap: 25px; }
+  .intro { padding-block: 42px 28px; }
+  .intro h1 { font-size: clamp(41px, 12vw, 68px); }
+  .intro .tagline { margin-top: 10px; }
+  .actions { margin-top: 22px; }
+  .actions a { padding-inline: 15px; gap: 6px; font-size: 14px; }
+  .scene { width: min(100%, 350px); }
+  .toggle { right: 0; bottom: 0; width: 34px; height: 34px; }
+  .signal { width: min(26%, 120px); margin: 0; }
+  .researchHeading h2 { font-size: clamp(25px, 7.3vw, 32px); }
+  .section[id="join"] { gap: 42px; }
+  .researchHeading { display: flex; align-items: center; justify-content: space-between; }
+  .traits li { padding-block: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions a { transition: none; }
+}
