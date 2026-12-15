@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/components/AuthContext";
+import { BlogSubscription } from "@/components/BlogSubscription";
 import { Loader2, Search } from "lucide-react";
 import { displayTags } from "@/lib/utils";
 
@@ -105,15 +106,19 @@ export default function BlogPage() {
                 </p>
 
                 {/* Search bar */}
-                <div className="relative mb-8">
-                    <input
-                        type="text"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search posts by title, tag, or content..."
-                        className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-sans focus:outline-none focus:border-gray-400 dark:focus:border-gray-500 transition-colors"
-                    />
-                    <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <div className="flex items-center gap-2 sm:gap-3 mb-8">
+                    <div className="relative min-w-0 flex-1">
+                        <input
+                            type="text"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            aria-label="Search posts by title, tag, or content"
+                            placeholder="Search posts by title, tag, or content..."
+                            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-sans focus:outline-none focus:border-gray-400 dark:focus:border-gray-500 transition-colors"
+                        />
+                        <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    </div>
+                    <BlogSubscription />
                 </div>
 
                 {loading ? (

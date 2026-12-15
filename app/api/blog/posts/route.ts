@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, isPublicBlogPost } from "@/lib/blog";
 import { getUserMap } from "@/lib/users";
 import { getServerUserFromCookie } from "@/lib/auth-server";
 
@@ -39,7 +39,7 @@ export async function GET() {
 
     const filteredPosts = hasAccess
         ? postsWithContent
-        : postsWithContent.filter(p => p.tag.split(",").map(t => t.trim()).includes("public"));
+        : postsWithContent.filter(isPublicBlogPost);
 
     return NextResponse.json(filteredPosts);
 }

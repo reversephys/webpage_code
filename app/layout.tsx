@@ -29,6 +29,11 @@ const eczar = Eczar({
 });
 
 export const metadata: Metadata = {
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: "Physical Lab — Posts" }],
+    },
+  },
   title: "Physical Lab",
   description: "Hardware Hacking Research Group",
 };
