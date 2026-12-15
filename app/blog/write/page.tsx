@@ -218,14 +218,14 @@ function BlogWriteEditor() {
     const shownThumbnail = thumbnailFile ? thumbnailPreview : removeThumbnail ? null : savedThumbnail.url;
     const canRemoveThumbnail = !!thumbnailFile || (savedThumbnail.picked && !removeThumbnail);
     const thumbnailStatus = thumbnailFile
-        ? `새로 지정한 이미지입니다: ${thumbnailFile.name}`
+        ? `Selected ${thumbnailFile.name}`
         : removeThumbnail
-            ? "저장하면 지정한 썸네일이 삭제됩니다."
+            ? "Saving will remove the custom thumbnail."
             : savedThumbnail.picked
-                ? "직접 지정한 썸네일입니다."
+                ? "Using your custom thumbnail."
                 : savedThumbnail.url
-                    ? "지정한 썸네일이 없어 본문 이미지가 쓰이고 있습니다."
-                    : "지정한 썸네일이 없습니다.";
+                    ? "Using an image from the post."
+                    : "No thumbnail selected.";
 
     // With both panes showing, keep the preview near the part being written.
     const syncPreviewScroll = () => {
@@ -374,7 +374,7 @@ function BlogWriteEditor() {
                     <div className="flex-1">
                         <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-1">Tag</label>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 font-sans break-keep">
-                            게시글을 분류하는 태그입니다. <span className="font-semibold text-gray-700 dark:text-gray-300">pinned</span>를 입력하면 게시판 상단에 고정됩니다.
+                            Use tags to organize posts. Add <span className="font-semibold text-gray-700 dark:text-gray-300">pinned</span> to keep this post at the top of the board.
                         </p>
                         <input
                             type="text"
@@ -388,7 +388,7 @@ function BlogWriteEditor() {
                     <div>
                         <span className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-1">Visibility</span>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 font-sans break-keep">
-                            {isPublic ? "누구나 볼 수 있습니다." : "멤버만 볼 수 있습니다."}
+                            {isPublic ? "Anyone can view this post." : "Only members can view this post."}
                         </p>
                         <div role="group" aria-label="Visibility" className="inline-flex border border-gray-200 dark:border-gray-700">
                             {[
@@ -509,14 +509,14 @@ function BlogWriteEditor() {
                     </div>
                 </div>
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-sans break-keep">
-                    이미지는 본문에 붙여넣거나(Ctrl+V) 툴바의 이미지 버튼으로 넣습니다.
+                    Paste an image into the editor or use the image button in the toolbar.
                 </p>
 
                 {/* Thumbnail */}
                 <div className="mt-8 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6">
                     <span className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-1">Thumbnail</span>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 font-sans break-keep">
-                        글 목록에 표시되는 대표 이미지입니다. 지정하지 않으면 본문 이미지 중 하나가 자동으로 쓰입니다.
+                        Choose a thumbnail for the post list. If you skip this step, an image from the post will be used.
                     </p>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-5">
                         {/* The post list crops thumbnails to this 200x150 box on wide screens. */}

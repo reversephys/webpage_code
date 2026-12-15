@@ -325,7 +325,7 @@ function StaffWriteEditor() {
                     <div className="flex-1">
                         <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-1">Tag</label>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 font-sans break-keep">
-                            게시글을 분류하는 태그입니다. <span className="font-semibold text-gray-700 dark:text-gray-300">pinned</span>를 입력하면 게시판 상단에 고정됩니다.
+                            Use tags to organize posts. Add <span className="font-semibold text-gray-700 dark:text-gray-300">pinned</span> to keep this post at the top of the board.
                         </p>
                         <input
                             type="text"
@@ -339,7 +339,7 @@ function StaffWriteEditor() {
                     <div>
                         <span className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-1">Visibility</span>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 font-sans break-keep">
-                            {isPublic ? "누구나 볼 수 있습니다." : "멤버만 볼 수 있습니다."}
+                            {isPublic ? "Anyone can view this post." : "Only members can view this post."}
                         </p>
                         <div role="group" aria-label="Visibility" className="inline-flex border border-gray-200 dark:border-gray-700">
                             {[
@@ -460,7 +460,7 @@ function StaffWriteEditor() {
                     </div>
                 </div>
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-sans break-keep">
-                    이미지는 본문에 붙여넣거나(Ctrl+V) 툴바의 이미지 버튼으로 넣습니다.
+                    Paste an image into the editor or use the image button in the toolbar.
                 </p>
 
                 {/* Error message */}

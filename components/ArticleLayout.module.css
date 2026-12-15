@@ -1,0 +1,42 @@
+.page {
+    padding: calc(var(--nav) + clamp(28px, 3.5vw, 56px)) var(--pad) 90px;
+    min-height: 100svh;
+}
+.article { width: min(100%, 800px); margin: auto; }
+.article > header { border-bottom: 1px solid var(--line); padding-bottom: clamp(20px, 2vw, 30px); }
+.bar, .back, .meta, .byline, .reply { display: flex; align-items: center; gap: 12px; }
+.bar { flex-wrap: wrap; justify-content: space-between; }
+.back { min-height: 36px; font-size: 15px; letter-spacing: -.02em; font-weight: 500; color: var(--dim); }
+.back:hover { color: var(--ink); }
+.back svg { color: var(--accent); transition: transform .28s; }
+.back:hover svg { transform: translateX(-4px); }
+.heading {
+    font: 700 clamp(29px, 3.4vw, 49px)/1.25 var(--text);
+    letter-spacing: -.04em;
+    text-wrap: pretty;
+    margin: clamp(18px, 2vw, 34px) 0 14px;
+    overflow-wrap: anywhere;
+}
+.meta, .byline { flex-wrap: wrap; color: var(--dim); font: 500 13px/1.5 var(--text); }
+.meta { gap: 8px; }
+.byline { min-width: 0; padding-block: 4px; }
+.byline b { color: var(--ink); font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 4px; font-size: 13px; color: var(--dim); overflow-wrap: anywhere; }
+.reply { white-space: nowrap; gap: 6px; margin-left: auto; min-height: 38px; font-size: 14px; color: var(--ink); }
+.reply:hover { color: var(--accent); }
+.comments { scroll-margin-top: calc(var(--nav) + 20px); }
+.body { margin-top: clamp(26px, 2.8vw, 44px); }
+.body :global(.prose) { font-family: var(--ko); overflow-wrap: anywhere; }
+.body :global(.prose) :is(div, li) { line-height: 1.85; color: #d3d8e0; }
+.body :global(.prose) a { text-decoration-color: var(--accent); text-underline-offset: .2em; }
+.body :global(.prose) :is(h1, h2, h3, h4) { scroll-margin-top: calc(var(--nav) + 14px); letter-spacing: -.035em; }
+.body :global(.prose) pre { border: 1px solid var(--line); }
+.body :global(.prose) code { white-space: pre-wrap; color: var(--accent); }
+.body :global(.prose) pre code { white-space: pre; color: inherit; }
+@media (max-width: 640px) {
+    .byline { flex: 1; overflow-wrap: anywhere; gap: 4px 10px; }
+    .byline time { white-space: nowrap; }
+    .reply { font-size: 13px; }
+    .body :global(.prose) h1 { font-size: 27px; }
+    .body :global(.prose) h2 { font-size: 24px; }
+}

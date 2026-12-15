@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Check, Link2 } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 
 interface CommentExpand {
@@ -34,7 +37,24 @@ async function getAuthToken(): Promise<string> {
 }
 
 export function CommentsList({ postUuid }: { postUuid: string }) {
-    const { user } = useAuth();
+    const { user, loading: authLoading } = useAuth();
+    const path = usePathname();
+    const [copied, setCopied] = useState(false);
+    const [copyError, setCopyError] = useState(false);
+    const copyLink = async () => {
+        try {
+            await navigator.clipboard.writeText(window.location.origin + path);
+            setCopied(true);
+            setCopyError(false);
+        } catch {
+            setCopyError(true);
+        }
+    };
+    useEffect(() => {
+        if (!copied) return;
+        const id = window.setTimeout(() => setCopied(false), 2000);
+        return () => window.clearTimeout(id);
+    }, [copied]);
     const [comments, setComments] = useState<Comment[]>([]);
     const [loading, setLoading] = useState(true);
     const [newComment, setNewComment] = useState("");
@@ -75,7 +95,7 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
             const token = await getAuthToken();
 
             if (!token) {
-                setError("Not authenticated. Please log in again.");
+                setError("Please log in again.");
                 setSubmitting(false);
                 return;
             }
@@ -96,11 +116,10 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                 setNewComment("");
                 fetchComments();
             } else {
-                const data = await res.json();
-                setError(data.error || "Failed to post comment.");
+                setError("Could not post your comment. Please try again.");
             }
         } catch {
-            setError("Network error.");
+            setError("Check your connection and try again.");
         } finally {
             setSubmitting(false);
         }
@@ -115,7 +134,7 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
         try {
             const token = await getAuthToken();
             if (!token) {
-                setError("Not authenticated. Please log in again.");
+                setError("Please log in again.");
                 return;
             }
 
@@ -133,18 +152,17 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                 setEditContent("");
                 fetchComments();
             } else {
-                const data = await res.json();
-                setError(data.error || "Failed to update comment.");
+                setError("Could not update your comment. Please try again.");
             }
         } catch {
-            setError("Network error.");
+            setError("Check your connection and try again.");
         } finally {
             setBusyId(null);
         }
     };
 
     const handleDelete = async (commentId: string) => {
-        if (!confirm("Are you sure you want to delete this comment?")) return;
+        if (!confirm("Delete this comment?")) return;
 
         setBusyId(commentId);
         setError("");
@@ -152,7 +170,7 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
         try {
             const token = await getAuthToken();
             if (!token) {
-                setError("Not authenticated. Please log in again.");
+                setError("Please log in again.");
                 return;
             }
 
@@ -168,11 +186,10 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
             if (res.ok) {
                 fetchComments();
             } else {
-                const data = await res.json();
-                setError(data.error || "Failed to delete comment.");
+                setError("Could not delete the comment. Please try again.");
             }
         } catch {
-            setError("Network error.");
+            setError("Check your connection and try again.");
         } finally {
             setBusyId(null);
         }
@@ -191,13 +208,19 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
     };
 
     return (
-        <div className="mt-16 pt-10 border-t border-gray-200 dark:border-gray-800">
-            <h3 className="text-xl font-bold font-eczar mb-6">Comments ({comments.length})</h3>
-
+        <div className="mt-12 pt-7 border-t border-[var(--line)] font-sans">
+            <div className="flex items-center justify-between gap-3 mb-5">
+                <h3 className="text-xl font-semibold tracking-tight">Comments</h3>
+                <button type="button" onClick={copyLink} className="flex items-center gap-2 text-sm text-gray-400 hover:text-foreground cursor-pointer py-2">
+                    {copied ? <Check size={16} /> : <Link2 size={16} />}
+                    <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+                </button>
+            </div>
+            {copyError && <p role="status" className="text-sm text-gray-400 mb-4">Copy the link from your address bar.</p>}
             {loading ? (
-                <p className="text-gray-500 italic text-sm">Loading comments...</p>
+                <p className="text-gray-400 text-sm" role="status">Loading comments…</p>
             ) : (
-                <div className="space-y-6 mb-10">
+                <div className="space-y-4">
                     {comments.map((comment) => {
                         const avatarFile = comment.expand?.user_id?.avatar;
                         const userId = comment.expand?.user_id?.id || comment.user_id;
@@ -212,31 +235,31 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                         const edited = !!comment.updated && comment.updated !== comment.created;
 
                         return (
-                            <div key={comment.id} className="bg-gray-50 dark:bg-gray-800/30 p-4 border border-gray-100 dark:border-gray-800">
-                                <div className="flex items-center gap-3 mb-2 justify-between">
-                                    <div className="flex items-center gap-3">
+                            <div key={comment.id} className="bg-gray-900 p-5 rounded-2xl">
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                                    <div className="flex min-w-0 items-start gap-3">
                                         <div className="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
                                             {avatarUrl ? (
                                                 // eslint-disable-next-line @next/next/no-img-element
-                                                <img src={avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                                                <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
                                             ) : (
                                                 <span className="text-gray-500 font-bold text-xs uppercase">
                                                     {getInitial(comment)}
                                                 </span>
                                             )}
                                         </div>
-                                        <div>
+                                        <div className="min-w-0 wrap-anywhere">
                                             <p className="text-sm font-bold">
-                                                {comment.expand?.user_id?.username || "Unknown User"}
+                                                {comment.expand?.user_id?.username || "Unknown user"}
                                             </p>
-                                            <p className="text-[10px] text-gray-500 uppercase tracking-wider">
+                                            <p className="text-xs text-gray-400">
                                                 {formatDate(comment.created)}{edited && " (edited)"}
                                             </p>
                                         </div>
                                     </div>
 
                                     {canDelete && !isEditing && (
-                                        <div className="flex gap-2 flex-shrink-0">
+                                        <div className="ml-auto flex gap-3 shrink-0">
                                             {isAuthor && (
                                                 <button
                                                     onClick={() => {
@@ -244,7 +267,7 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                                                         setEditContent(comment.content);
                                                         setError("");
                                                     }}
-                                                    className="text-[10px] font-sans uppercase tracking-widest text-gray-400 hover:text-foreground transition-colors"
+                                                    className="cursor-pointer text-xs font-sans text-gray-400 hover:text-foreground transition-colors"
                                                 >
                                                     Edit
                                                 </button>
@@ -252,7 +275,7 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                                             <button
                                                 onClick={() => handleDelete(comment.id)}
                                                 disabled={busy}
-                                                className="text-[10px] font-sans uppercase tracking-widest text-gray-400 hover:text-red-600 transition-colors disabled:opacity-50"
+                                                className="cursor-pointer text-xs font-sans text-gray-400 hover:text-red-600 transition-colors disabled:opacity-50"
                                             >
                                                 {busy ? "..." : "Delete"}
                                             </button>
@@ -263,6 +286,7 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                                 {isEditing ? (
                                     <div>
                                         <textarea
+                                            aria-label="Edit comment"
                                             value={editContent}
                                             onChange={(e) => setEditContent(e.target.value)}
                                             className="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-sans focus:outline-none focus:border-gray-400 dark:focus:border-gray-500 transition-colors min-h-[80px] resize-y"
@@ -270,67 +294,55 @@ export function CommentsList({ postUuid }: { postUuid: string }) {
                                         <div className="flex justify-end gap-2 mt-2">
                                             <button
                                                 onClick={() => { setEditingId(null); setEditContent(""); }}
-                                                className="px-4 py-1.5 border border-gray-300 dark:border-gray-600 font-bold uppercase tracking-widest text-[10px] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                                                className="px-4 py-1.5 border border-gray-300 dark:border-gray-600 rounded-md cursor-pointer font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                                             >
                                                 Cancel
                                             </button>
                                             <button
                                                 onClick={() => handleUpdate(comment.id)}
                                                 disabled={busy || !editContent.trim()}
-                                                className="px-4 py-1.5 bg-foreground text-background font-bold uppercase tracking-widest text-[10px] hover:opacity-90 transition-opacity disabled:opacity-50"
+                                                className="px-4 py-1.5 bg-foreground text-background rounded-md cursor-pointer font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
                                             >
-                                                {busy ? "Saving..." : "Save"}
+                                                {busy ? "Saving…" : "Save"}
                                             </button>
                                         </div>
                                     </div>
                                 ) : (
-                                    <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
+                                    <p className="text-[15px] text-gray-200 whitespace-pre-wrap leading-relaxed wrap-anywhere">
                                         {comment.content}
                                     </p>
                                 )}
                             </div>
                         );
                     })}
-                    {comments.length === 0 && (
-                        <p className="text-gray-500 italic text-sm">No comments yet. Be the first to share your thoughts!</p>
-                    )}
                 </div>
             )}
 
-            {user ? (
-                <form onSubmit={handleSubmit} className="mt-6">
-                    <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">
-                        Leave a comment
-                    </label>
+            {error && <p role="alert" className="text-rose-300 text-sm mt-3">{error}</p>}
+            {authLoading ? null : user ? (
+                <form onSubmit={handleSubmit} className="mt-5">
                     <textarea
+                        aria-label="Write a comment"
                         value={newComment}
                         onChange={(e) => setNewComment(e.target.value)}
-                        placeholder="Write your comment here..."
-                        className="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-sans focus:outline-none focus:border-gray-400 dark:focus:border-gray-500 transition-colors min-h-[100px] resize-y"
+                        placeholder="Ask a question or share your thoughts."
+                        className="w-full px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 text-base focus:border-[var(--accent)] min-h-[110px] resize-y"
                     />
-                    {error && <p className="text-red-500 text-xs mt-2">{error}</p>}
-                    <div className="flex justify-end mt-4">
+                    <div className="flex justify-end mt-3">
                         <button
                             type="submit"
                             disabled={submitting || !newComment.trim()}
-                            className="px-6 py-2 bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:opacity-90 transition-opacity disabled:opacity-50"
+                            className="px-5 py-2.5 rounded-full bg-foreground text-background font-semibold text-sm cursor-pointer hover:opacity-90 disabled:opacity-50 disabled:cursor-default"
                         >
-                            {submitting ? "Posting..." : "Post Comment"}
+                            {submitting ? "Posting…" : "Post comment"}
                         </button>
                     </div>
                 </form>
             ) : (
-                <div className="bg-gray-50 dark:bg-gray-800/30 p-6 text-center border border-gray-100 dark:border-gray-800">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                        Please log in to leave a comment.
-                    </p>
-                    <a
-                        href="/login"
-                        className="px-6 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 font-bold uppercase tracking-widest text-xs hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors inline-block"
-                    >
-                        Log In
-                    </a>
-                </div>
+                <Link href={{ pathname: "/login", query: { thread: path } }}
+                    className="flex items-center justify-between gap-3 mt-4 px-5 py-4 text-[15px] font-medium bg-gray-900 border border-gray-800 text-gray-200 rounded-xl hover:border-gray-500 transition-colors">
+                    Log in to comment <ArrowRight size={18} aria-hidden />
+                </Link>
             )}
         </div>
     );
