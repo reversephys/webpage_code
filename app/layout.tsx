@@ -47,6 +47,11 @@ const fontVars = [inter, plexMono, tomorrow, kanit, dela, shoulders, unbounded, 
   .join(" ");
 
 export const metadata: Metadata = {
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: "Physical Lab — Posts" }],
+    },
+  },
   title: "Physical Lab",
   description: "Research notes, discussions, and updates from the Physical Lab community.",
 };

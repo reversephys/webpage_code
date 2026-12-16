@@ -19,6 +19,11 @@ export interface BlogPost {
 
 const CONTENTS_DIR = path.join(process.cwd(), "..", "Contents", "BLOG");
 
+/** Public readers and RSS subscribers must see the same posts. */
+export function isPublicBlogPost(post: Pick<BlogPost, "tag">): boolean {
+    return post.tag.split(",").some(tag => tag.trim() === "public");
+}
+
 /**
  * Parse folder name: {yyyymmdd}_{title}_{tag}
  */

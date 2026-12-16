@@ -1,0 +1,49 @@
+/* A two-part pill that sits next to the archive search, sized and colored like
+   the archive's other controls (.search, .more in PostArchive.module.css). */
+.subscribe {
+    display: flex;
+    flex-shrink: 0;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+    font: 600 14px/1 var(--text);
+}
+
+.subscribe a,
+.subscribe button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.subscribe a {
+    gap: 6px;
+    padding-inline: 18px 14px;
+}
+
+.subscribe button {
+    width: 44px;
+    padding-right: 4px;
+    border-left: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.subscribe a:hover,
+.subscribe button:hover {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .subscribe a,
+    .subscribe button {
+        transition: color .25s, background-color .25s;
+    }
+}
+
+@media (max-width: 800px) {
+    .subscribe a { padding-inline: 14px 10px; }
+    .subscribe button { width: 40px; }
+}

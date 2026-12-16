@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Loader2, Pin, Plus, Search, X } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
+import { BlogSubscription } from "@/components/BlogSubscription";
 import type { BlogPost } from "@/lib/blog";
 import type { NoticePost } from "@/lib/notice";
 import { dotDate } from "@/lib/sdcard/util";
@@ -139,6 +140,7 @@ function Archive({ section, permission, waiting }: { section: Section; permissio
                             </button>
                         )}
                     </div>
+                    {section === "blog" && <BlogSubscription />}
                 </div>
             </header>
             <span className="sr-only" role="status">
