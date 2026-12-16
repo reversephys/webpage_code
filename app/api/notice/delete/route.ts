@@ -4,6 +4,7 @@ import path from "path";
 import { pb } from "@/lib/pocketbase";
 import { CONTENTS_DIR, getPostFolderName } from "@/lib/notice";
 import { verifyAuth, unauthorizedResponse } from "@/lib/auth-server";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 export async function POST(request: NextRequest) {
     const user = await verifyAuth(request);
@@ -46,6 +47,7 @@ export async function POST(request: NextRequest) {
             console.error("Failed to delete related comments/tags:", e);
         }
 
+        expireCache(CacheTag.notices);
         return NextResponse.json({ success: true, redirect: "/notice" });
     } catch (error) {
         console.error("Delete error", error);

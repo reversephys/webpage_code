@@ -297,7 +297,7 @@ export function ProfileView({ member, intro, posts, cards, publicOnly }: Props) 
                         <ul className="files">
                             {posts.map((p) => (
                                 <li key={p.slug}>
-                                    <Link href={`/blog/${p.slug}`}>
+                                    <Link href={`/blog/${p.slug}`} prefetch={false}>
                                         <span className="ft">
                                             {p.title}
                                             {!!p.tags.length && <span className="tags">

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { MembersView } from "@/components/member/MembersView";
-import { getMembersSafe, getViewer, getVisiblePosts, toCards } from "@/lib/members";
+import { getCachedMembers, getCachedPosts } from "@/lib/data-cache";
+import { getViewer, toCards, visibleTo } from "@/lib/members";
 
 export const metadata: Metadata = {
     title: "Members — Physical Lab",
 };
 
-export const dynamic = "force-dynamic"; // the member list and post counts are read per request
+export const dynamic = "force-dynamic"; // post counts depend on the viewer; the shared data comes from lib/data-cache
 
 export default async function MemberPage() {
-    const viewer = await getViewer();
-    const [members, posts] = await Promise.all([getMembersSafe(), getVisiblePosts(viewer)]);
-    return <MembersView cards={toCards(members, posts, viewer)} />;
+    const [viewer, members, posts] = await Promise.all([getViewer(), getCachedMembers(), getCachedPosts()]);
+    return <MembersView cards={toCards(members, visibleTo(posts, viewer), viewer)} />;
 }

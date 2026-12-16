@@ -6,6 +6,7 @@ import PocketBase from "pocketbase";
 import { CONTENTS_DIR } from "@/lib/notice";
 import { verifyAuth, unauthorizedResponse } from "@/lib/auth-server";
 import { getValidatedExt, isAllowedImageBuffer } from "@/lib/image-validation";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 export async function POST(request: NextRequest) {
     const user = await verifyAuth(request);
@@ -102,6 +103,7 @@ export async function POST(request: NextRequest) {
             console.error("Failed to sync tags to DB:", e);
         }
 
+        expireCache(CacheTag.notices);
         return NextResponse.json({ success: true, redirect: `/notice/${mdUUID}` });
 
     } catch (error) {

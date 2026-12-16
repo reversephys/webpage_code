@@ -102,9 +102,11 @@ function findThumbnail(folderPath: string, slug: string): string | null {
 }
 
 /**
- * Get all notice posts, sorted by date descending
+ * Get all notice posts, sorted by date descending.
+ * With `strictTags`, a failed tag lookup throws instead of returning notices without their
+ * PocketBase tags, so a cache never keeps that incomplete list (see lib/data-cache.ts).
  */
-export async function getAllPosts(): Promise<NoticePost[]> {
+export async function getAllPosts({ strictTags = false }: { strictTags?: boolean } = {}): Promise<NoticePost[]> {
     if (!fs.existsSync(CONTENTS_DIR)) return [];
 
     const folders = fs.readdirSync(CONTENTS_DIR, { withFileTypes: true })
@@ -160,6 +162,7 @@ export async function getAllPosts(): Promise<NoticePost[]> {
             }
         }
     } catch (e) {
+        if (strictTags) throw e;
         console.error("Failed to fetch tags for list view:", e);
     }
 

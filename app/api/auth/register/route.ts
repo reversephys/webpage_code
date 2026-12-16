@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import PocketBase from "pocketbase";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 /**
  * POST /api/auth/register
@@ -30,6 +31,7 @@ export async function POST(request: NextRequest) {
             name: name || "",
             permission_group: permissionGroup,
         });
+        expireCache(CacheTag.users);
 
         // Auto-login after registration
         const authData = await pb.collection("users").authWithPassword(username, password);
