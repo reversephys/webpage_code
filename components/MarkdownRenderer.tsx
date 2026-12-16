@@ -1,8 +1,12 @@
 "use client";
 
-import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Image from "next/image";
+import { CodeBlock } from "@/components/markdown/CodeBlock";
+import { MathFormula } from "@/components/markdown/MathFormula";
+import { MermaidDiagram } from "@/components/markdown/MermaidDiagram";
+import { DISPLAY_MATH, INLINE_MATH, protectMath } from "@/lib/markdown-math";
 
 interface MarkdownRendererProps {
     content: string;
@@ -13,6 +17,18 @@ interface MarkdownRendererProps {
 
 // react-markdown drops URLs whose protocol it does not know, blob: included.
 const keepBlobUrls = (url: string) => (url.startsWith("blob:") ? url : defaultUrlTransform(url));
+
+/** The language and text of a fenced code block, read from its <pre><code> node. */
+function readCodeBlock(node: ExtraProps["node"]): { language: string; code: string } | null {
+    const code = node?.children[0];
+    if (!code || code.type !== "element" || code.tagName !== "code") return null;
+    const classes = code.properties.className;
+    const language = Array.isArray(classes)
+        ? classes.map(String).find((name) => name.startsWith("language-"))?.slice("language-".length)
+        : undefined;
+    const text = code.children.map((child) => (child.type === "text" ? child.value : "")).join("");
+    return { language: (language ?? "").toLowerCase(), code: text.replace(/\n$/, "") };
+}
 
 export function MarkdownRenderer({ content, small, allowBlobUrls }: MarkdownRendererProps) {
     return (
@@ -66,15 +82,19 @@ export function MarkdownRenderer({ content, small, allowBlobUrls }: MarkdownRend
                             </span>
                         );
                     },
-                    pre: ({ children }) => (
-                        <pre className={`bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto ${small ? 'text-[10px] my-3' : 'text-sm my-6'} leading-relaxed`}>
-                            {children}
-                        </pre>
-                    ),
-                    code: ({ children, className }) => {
-                        const isBlock = className?.includes("language-");
-                        if (isBlock) {
-                            return <code className={`${className} ${small ? 'text-[10px]' : ''}`}>{children}</code>;
+                    // Every fenced block, with or without a language, is drawn here; `code`
+                    // below is then only ever inline code.
+                    pre: ({ node, children }) => {
+                        const block = readCodeBlock(node);
+                        if (!block) return <pre>{children}</pre>;
+                        if (block.language === "math") return <MathFormula tex={block.code} display />;
+                        if (block.language === "mermaid") return <MermaidDiagram source={block.code} small={small} />;
+                        return <CodeBlock code={block.code} language={block.language} small={small} />;
+                    },
+                    code: ({ children }) => {
+                        // Formulas inside a sentence arrive as inline code tagged by protectMath.
+                        if (typeof children === "string" && (children.startsWith(INLINE_MATH) || children.startsWith(DISPLAY_MATH))) {
+                            return <MathFormula tex={children.slice(1)} display={children.startsWith(DISPLAY_MATH)} />;
                         }
                         return (
                             <code className={`bg-gray-100 dark:bg-gray-800 text-pink-600 dark:text-pink-400 px-1.5 py-0.5 rounded font-mono ${small ? 'text-[10px]' : 'text-sm'}`}>
@@ -95,7 +115,7 @@ export function MarkdownRenderer({ content, small, allowBlobUrls }: MarkdownRend
                     ),
                 }}
             >
-                {content}
+                {protectMath(content)}
             </ReactMarkdown>
         </div>
     );

@@ -1,0 +1,143 @@
+/* Post bodies: code blocks with highlight.js colours, KaTeX formulas and Mermaid diagrams. */
+
+.code-block {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #121519;
+}
+
+.code-block-header,
+.code-block-note {
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--line);
+  font: 500 11px/1.5 var(--mono);
+}
+
+.code-block-header {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.code-block-note {
+  color: #f4c27a;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  background: transparent;
+  color: #e6eaf2;
+  font-family: var(--mono);
+  tab-size: 4;
+}
+
+.code-block code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+/* highlight.js token colours, picked to sit on the dark panel next to the site's blue accent. */
+.code-block .hljs-comment,
+.code-block .hljs-quote {
+  color: #7d8697;
+  font-style: italic;
+}
+.code-block .hljs-keyword,
+.code-block .hljs-selector-tag,
+.code-block .hljs-doctag,
+.code-block .hljs-template-tag {
+  color: #ff8fa3;
+}
+.code-block .hljs-string,
+.code-block .hljs-regexp,
+.code-block .hljs-char.escape_ {
+  color: #9ee2b1;
+}
+.code-block .hljs-number,
+.code-block .hljs-literal,
+.code-block .hljs-symbol,
+.code-block .hljs-bullet {
+  color: #f4c27a;
+}
+.code-block .hljs-title,
+.code-block .hljs-section,
+.code-block .hljs-selector-id,
+.code-block .hljs-selector-class {
+  color: #b6c5ff;
+}
+.code-block .hljs-built_in,
+.code-block .hljs-type,
+.code-block .hljs-title.class_ {
+  color: #d7b4ff;
+}
+.code-block .hljs-variable,
+.code-block .hljs-template-variable,
+.code-block .hljs-attr,
+.code-block .hljs-attribute,
+.code-block .hljs-property,
+.code-block .hljs-params,
+.code-block .hljs-name {
+  color: #8fd3ff;
+}
+.code-block .hljs-meta {
+  color: #ffb38a;
+}
+.code-block .hljs-meta .hljs-string {
+  color: #9ee2b1;
+}
+.code-block .hljs-operator,
+.code-block .hljs-punctuation {
+  color: #c4ccda;
+}
+.code-block .hljs-addition {
+  color: #9ee2b1;
+  background: rgb(110 220 150 / 10%);
+}
+.code-block .hljs-deletion {
+  color: #ff9ba8;
+  background: rgb(255 107 129 / 12%);
+}
+.code-block .hljs-emphasis {
+  font-style: italic;
+}
+.code-block .hljs-strong {
+  font-weight: 600;
+}
+.code-block .hljs-link {
+  text-decoration: underline;
+}
+
+/* Formulas. KaTeX's own stylesheet comes from the CDN with it. */
+.math-display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Room for tall symbols, which overflow-y would otherwise clip. */
+  padding: 2px 0;
+}
+
+/* The TeX source, shown until KaTeX loads or if it cannot. */
+.math-source {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--dim);
+}
+.math-display.math-source {
+  margin: 1em 0;
+  padding: 10px 16px;
+  border-left: 2px solid var(--line);
+  white-space: pre-wrap;
+}
+
+.mermaid-diagram {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 24px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #121519;
+}
