@@ -16,6 +16,10 @@ services:
   web:
     build: .
     container_name: reversephys-web
+    # Run Docker's init (tini) as PID 1. Without it pm2-runtime (node) is PID 1 and
+    # never reaps orphaned processes (git's background maintenance, npm's update
+    # check, old next-server after a pm2 reload), so they pile up as zombies.
+    init: true
     ports:
       - "8090:8090"
     volumes:
