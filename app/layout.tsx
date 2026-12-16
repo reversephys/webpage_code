@@ -54,6 +54,13 @@ export const metadata: Metadata = {
   },
   title: "Physical Lab",
   description: "Research notes, discussions, and updates from the Physical Lab community.",
+  // Link previews use app/opengraph-image.png. og:image must be an absolute URL, so without
+  // metadataBase Next.js would point it at localhost.
+  metadataBase: new URL("https://phylab.space"),
+  // No og:title or og:description: Next.js fills them from each page's own title and
+  // description, so a shared post still shows the post's title.
+  openGraph: { type: "website", siteName: "Physical Lab" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
