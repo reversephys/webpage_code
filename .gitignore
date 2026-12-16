@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# deploy marker written by update.sh when a nightly deploy fails
+/.deploy-failed
+
 # production
 /build
 
