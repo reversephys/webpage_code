@@ -1,20 +1,18 @@
 import { HomeView, type LogRow } from "@/components/home/HomeView";
-import { getActivity } from "@/lib/discussion";
-import { getMembersSafe, getViewer, getVisiblePosts, isPinned, visibleTo } from "@/lib/members";
-import { getAllPosts as getAllNotices } from "@/lib/notice";
+import { getCachedActivity, getCachedMembers, getCachedNotices, getCachedPosts, getCachedUserMap } from "@/lib/data-cache";
+import { getViewer, isPinned, visibleTo } from "@/lib/members";
 import { dotDate } from "@/lib/sdcard/util";
-import { getUserMap } from "@/lib/users";
 import { displayTags } from "@/lib/utils";
 
+// Rendered per request for the signed-in viewer; the shared data comes from lib/data-cache.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-    const viewer = await getViewer();
-    const visible = getVisiblePosts(viewer);
-    const [posts, notices, members, userMap, activity] = await Promise.all([
-        visible, getAllNotices(), getMembersSafe(), getUserMap(),
-        visible.then(items => getActivity(items.map(p => p.slug))),
+    const [viewer, allPosts, notices, members, userMap] = await Promise.all([
+        getViewer(), getCachedPosts(), getCachedNotices(), getCachedMembers(), getCachedUserMap(),
     ]);
+    const posts = visibleTo(allPosts, viewer);
+    const activity = await getCachedActivity(posts.map(p => p.slug));
 
     const byId = new Map(members.map(m => [m.id, m]));
     const rows: LogRow[] = posts.map((post) => {
@@ -26,7 +24,8 @@ export default async function Home() {
             date: dotDate(post.rawDate),
             tags: displayTags(post.tag, viewer.isMember),
             author: member?.name || userMap.get(post.userId) || "Physical Lab",
-            avatar: member?.avatar ?? null,
+            // Shown at 24px: PocketBase's 100x100 thumbnail instead of the full upload.
+            avatar: member?.avatar ? `${member.avatar}?thumb=100x100` : null,
             member: Boolean(member),
             comments: discussion?.count ?? 0,
             lastComment: discussion?.last ?? "",

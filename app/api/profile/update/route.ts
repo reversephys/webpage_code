@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import PocketBase from "pocketbase";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 /**
  * POST /api/profile/update
@@ -42,6 +43,7 @@ export async function POST(request: NextRequest) {
 
         // Update the user record
         await pb.collection("users").update(userId, updateData);
+        expireCache(CacheTag.users);
 
         // Return refreshed auth data
         const refreshed = await pb.collection("users").authRefresh();

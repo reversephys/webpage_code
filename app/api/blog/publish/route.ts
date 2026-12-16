@@ -6,6 +6,7 @@ import PocketBase from "pocketbase";
 import { thumbnailFilename } from "@/lib/post-editor";
 import { verifyAuth, unauthorizedResponse } from "@/lib/auth-server";
 import { getValidatedExt, isAllowedImageBuffer } from "@/lib/image-validation";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 const CONTENTS_DIR = path.join(process.cwd(), "..", "Contents", "BLOG");
 
@@ -180,6 +181,7 @@ export async function POST(request: NextRequest) {
             console.error("Failed to sync tags to DB:", e);
         }
 
+        expireCache(CacheTag.posts);
         return NextResponse.json(
             { redirect: "/blog", success: true },
             { status: 200 }

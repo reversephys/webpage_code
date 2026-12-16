@@ -135,6 +135,7 @@ export function MemberFan({ members }: { members: CardMember[] }) {
                         key={person.id}
                         className={styles.card}
                         href={profileHref(person)}
+                        prefetch={false}
                         aria-label={person.name + " profile"}
                         title={person.name}
                         onPointerMove={event => { if (event.pointerType === "mouse") highlight(person.id); }}

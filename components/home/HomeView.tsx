@@ -67,7 +67,7 @@ function Author({ post }: { post: LogRow }) {
         </>
     );
     return post.member
-        ? <Link href={`/member/${encodeURIComponent(post.author)}`} className="note-writer">{portrait}</Link>
+        ? <Link href={`/member/${encodeURIComponent(post.author)}`} className="note-writer" prefetch={false}>{portrait}</Link>
         : <span className="note-writer">{portrait}</span>;
 }
 
@@ -196,7 +196,7 @@ export function HomeView({ posts, news, canWrite }: Props) {
                             const marked = saved.includes(p.slug);
                             return (
                                 <li key={p.slug}>
-                                    <h2><Link className="note-title" href={href}>{p.title}</Link></h2>
+                                    <h2><Link className="note-title" href={href} prefetch={false}>{p.title}</Link></h2>
                                     <div className="note-meta">
                                         <Author post={p} />
                                         <time dateTime={p.date.replaceAll(".", "-")}>{p.date}</time>
@@ -207,7 +207,7 @@ export function HomeView({ posts, news, canWrite }: Props) {
                                         </div>
                                     </div>
                                     <div className="note-actions">
-                                        <Link href={href + "#comments"} aria-label={`${p.comments ? p.comments + " " : ""}${p.comments === 1 ? "Comment" : "Comments"} on ${p.title}`} title="View comments">
+                                        <Link href={href + "#comments"} prefetch={false} aria-label={`${p.comments ? p.comments + " " : ""}${p.comments === 1 ? "Comment" : "Comments"} on ${p.title}`} title="View comments">
                                             <MessageCircle size={18} aria-hidden />
                                             {p.comments > 0 && <span>{p.comments}</span>}
                                         </Link>

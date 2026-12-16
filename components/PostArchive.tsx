@@ -167,7 +167,7 @@ function Archive({ section, permission, waiting }: { section: Section; permissio
                         const tags = displayTags(post.tag, permission >= 3);
                         return (
                             <li key={post.slug}>
-                                <Link className={styles.entry} href={`/${section}/${post.slug}`} aria-label={post.title}>
+                                <Link className={styles.entry} href={`/${section}/${post.slug}`} prefetch={false} aria-label={post.title}>
                                     <div className={styles.meta}>
                                         {pinned(post) && (
                                             <span className={styles.pinned}>

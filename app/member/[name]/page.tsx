@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProfileView, type ProfilePost } from "@/components/member/ProfileView";
-import { getMembersSafe, getViewer, getVisiblePosts, toCards } from "@/lib/members";
+import { getCachedMembers, getCachedPosts } from "@/lib/data-cache";
+import { getViewer, toCards, visibleTo } from "@/lib/members";
 import { dotDate } from "@/lib/sdcard/util";
 import { displayTags } from "@/lib/utils";
 
@@ -28,8 +29,8 @@ export default async function MemberProfilePage({ params }: Props) {
     const { name } = await params;
     const handle = handleOf(name);
 
-    const viewer = await getViewer();
-    const [members, posts] = await Promise.all([getMembersSafe(), getVisiblePosts(viewer)]);
+    const [viewer, members, allPosts] = await Promise.all([getViewer(), getCachedMembers(), getCachedPosts()]);
+    const posts = visibleTo(allPosts, viewer);
     const at = members.findIndex((m) => m.name === handle);
     if (at < 0) notFound();
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import PocketBase from "pocketbase";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 export async function POST(request: NextRequest) {
     const authHeader = request.headers.get("Authorization");
@@ -31,6 +32,7 @@ export async function POST(request: NextRequest) {
         updateData.append("avatar", avatarFile);
 
         await pb.collection("users").update(userId, updateData);
+        expireCache(CacheTag.users);
 
         const refreshed = await pb.collection("users").authRefresh();
 

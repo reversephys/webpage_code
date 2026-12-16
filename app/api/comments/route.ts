@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import PocketBase from "pocketbase";
 import { verifyAuth, unauthorizedResponse } from "@/lib/auth-server";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 function createUserClient(request: NextRequest) {
     const pbUrl = process.env.NEXT_PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090';
@@ -37,6 +38,7 @@ export async function POST(request: NextRequest) {
             content: content.trim()
         });
 
+        expireCache(CacheTag.comments);
         return NextResponse.json({ success: true, comment: newComment });
     } catch (error) {
         console.error("Failed to post comment:", error);
@@ -100,6 +102,7 @@ export async function DELETE(request: NextRequest) {
 
         await pb.collection("comments").delete(comment_id);
 
+        expireCache(CacheTag.comments);
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Failed to delete comment:", error);

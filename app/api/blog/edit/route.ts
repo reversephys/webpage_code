@@ -7,6 +7,7 @@ import { isThumbnailFile, thumbnailFilename } from "@/lib/post-editor";
 import PocketBase from "pocketbase";
 import { getPostFolderName, CONTENTS_DIR, getPostBySlug } from "@/lib/blog";
 import { verifyAuth, unauthorizedResponse } from "@/lib/auth-server";
+import { CacheTag, expireCache } from "@/lib/data-cache";
 
 function containsDangerousContent(content: string): boolean {
     const lowerContent = content.toLowerCase();
@@ -164,6 +165,7 @@ export async function POST(request: NextRequest) {
             // Non-blocking error for now
         }
 
+        expireCache(CacheTag.posts);
         return NextResponse.json({ redirect: `/blog/${slug}`, success: true });
     } catch (error) {
         console.error("Edit error:", error);
