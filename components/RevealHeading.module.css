@@ -1,0 +1,24 @@
+.heading > span { white-space: nowrap; }
+.heading > span > span { display: inline-block; white-space: pre; }
+
+@keyframes sharpen {
+    from { filter: blur(.13em); opacity: 0; transform: translateY(.07em); }
+    to { filter: blur(0); opacity: 1; transform: none; }
+}
+@keyframes glint {
+    0%, 37%, 47%, 87%, 100% { color: #f1f4ff; }
+    10% { color: #a7d8ff; }
+    19% { color: #7399ff; }
+    60% { color: #9d9bff; }
+    70% { color: #d5bdff; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .heading > span > span {
+        --delay: calc(.05s + (var(--offset, 0) + var(--i)) * .023s);
+        animation: sharpen .42s ease-out var(--delay) backwards;
+    }
+    .heading > .glint > span {
+        animation: sharpen .42s ease-out var(--delay) backwards,
+                   glint 6.5s ease-in-out calc(var(--i) * .195s - 1.75s) infinite;
+    }
+}

@@ -1,32 +1,50 @@
 import type { Metadata } from "next";
-import { Playfair, Playfair_Display, Inter, Eczar } from "next/font/google";
+import {
+  Inter,
+  Big_Shoulders,
+  Dela_Gothic_One,
+  IBM_Plex_Mono,
+  Kanit,
+  Permanent_Marker,
+  Tomorrow,
+  Unbounded,
+} from "next/font/google";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { SiteFooter } from "@/components/SiteFooter";
+import { CardCanvas } from "@/components/sd/CardCanvas";
 import { ClientProviders } from "@/components/ClientProviders";
 
-// Serif running text. Playfair is the Playfair Display design with an
-// optical-size axis, so at body sizes it is drawn with lower contrast.
-const playfair = Playfair({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
-
-// Serif headings keep the display cut (see globals.css).
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-});
-
+// Inter supplies Latin text and numbers. Pretendard handles Korean.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  fallback: ["Pretendard Variable", "Pretendard", "sans-serif"],
+  adjustFontFallback: false,
 });
 
-const eczar = Eczar({
-  variable: "--font-eczar",
+// Compact technical details on diagrams and cards.
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  fallback: ["ui-monospace", "Menlo", "monospace"],
+  adjustFontFallback: false,
 });
+
+// Logotype faces printed on the SD-card labels. They are only drawn on a canvas,
+// so they load on demand (see lib/sdcard/labels.ts) instead of being preloaded.
+const tomorrow = Tomorrow({ variable: "--font-tomorrow", subsets: ["latin"], weight: "900", style: "italic", preload: false, fallback: ["sans-serif"], adjustFontFallback: false });
+const kanit = Kanit({ variable: "--font-kanit", subsets: ["latin"], weight: "900", style: "italic", preload: false, fallback: ["sans-serif"], adjustFontFallback: false });
+const dela = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false, fallback: ["sans-serif"], adjustFontFallback: false });
+const shoulders = Big_Shoulders({ variable: "--font-shoulders", subsets: ["latin"], weight: "900", preload: false, fallback: ["sans-serif"], adjustFontFallback: false });
+const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], weight: "800", preload: false, fallback: ["sans-serif"], adjustFontFallback: false });
+const marker = Permanent_Marker({ variable: "--font-marker", subsets: ["latin"], weight: "400", preload: false, fallback: ["sans-serif"], adjustFontFallback: false });
+
+const fontVars = [inter, plexMono, tomorrow, kanit, dela, shoulders, unbounded, marker]
+  .map((f) => f.variable)
+  .join(" ");
 
 export const metadata: Metadata = {
   alternates: {
@@ -35,7 +53,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Physical Lab",
-  description: "Hardware Hacking Research Group",
+  description: "Research notes, discussions, and updates from the Physical Lab community.",
 };
 
 export default function RootLayout({
@@ -44,16 +62,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
-      <body
-        className={`${playfair.variable} ${playfairDisplay.variable} ${inter.variable} ${eczar.variable} antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black`}
-      >
+    <html lang="en" className={`dark ${fontVars}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body>
+        <CardCanvas />
         <ClientProviders>
           <Navbar />
           {children}
+          <SiteFooter />
         </ClientProviders>
       </body>
     </html>
   );
 }
-

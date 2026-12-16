@@ -1,0 +1,367 @@
+/* Directory and card reader. The 3D engine positions each card over its DOM anchor. */
+#vMembers .mx {
+  padding-inline: max(var(--pad), (100% - 1344px) / 2);
+  padding-top: calc(var(--nav) + clamp(34px, 4.5vw, 72px));
+}
+
+#vMembers .mx-head {
+  gap: 24px;
+  align-items: center;
+  padding-bottom: clamp(30px, 3.2vw, 54px);
+  border: 0;
+  margin: 0;
+}
+
+#vMembers .mx-title {
+  font: 700 clamp(38px, 4.4vw, 68px)/1.1 var(--disp);
+  letter-spacing: -.045em;
+  margin: 0 0 0 -.045em;
+}
+
+#vMembers .mx-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+
+#vMembers .mx-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  height: 46px;
+  color: var(--dim);
+  background: #ffffff04;
+  width: clamp(210px, 18vw, 280px);
+}
+
+#vMembers .mx-search:focus-within { border-color: var(--accent); }
+#vMembers .mx-search input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  color: var(--ink);
+  font: 450 14px/1.4 var(--text);
+}
+#vMembers .mx-search input::placeholder { color: var(--dim); }
+#vMembers .mx-search button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+#vMembers .mx-search button:hover { color: var(--ink); }
+
+:is(#vMembers, #vProfile) .seg {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+:is(#vMembers, #vProfile) .seg button,
+#vProfile .switch {
+  height: 38px;
+  padding: 0 clamp(10px, 1.2vw, 20px);
+  border: none;
+  border-radius: 99px;
+  font: 600 14px/1 var(--text);
+  text-transform: none;
+  white-space: nowrap;
+  letter-spacing: -.02em;
+  color: var(--dim);
+  transition: color .2s, background .2s;
+}
+
+:is(#vMembers, #vProfile) .seg button:not(:disabled):hover,
+#vProfile .switch:hover {
+  color: var(--ink);
+  background: #ffffff12;
+}
+
+:is(#vMembers, #vProfile) .seg button.on,
+:is(#vMembers, #vProfile) .seg button.on:not(:disabled):hover {
+  color: var(--bg);
+  background: var(--ink);
+}
+
+#vMembers .seg button:disabled { opacity: .45; cursor: default; }
+
+#vMembers .mgrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(20%, 265px), 1fr));
+  gap: 0;
+  border-left: 1px solid var(--line);
+}
+
+#vMembers .slot {
+  position: relative;
+  padding: clamp(12px, 1.35vw, 24px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: -1px;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse closest-side, #ffffff09, transparent);
+  transition: background-color .35s;
+  scroll-margin-top: calc(var(--nav) + 8px);
+}
+
+#vMembers .slot::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .34s cubic-bezier(.22,.8,.2,1);
+}
+
+#vMembers .slot-arrow {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+#vMembers .slot-arrow svg { transition: transform .25s; }
+#vMembers .slot:is(:hover,:focus-visible) { background-color: #ffffff08; }
+#vMembers .slot:is(:hover,:focus-visible)::before { transform: scaleX(1); }
+#vMembers .slot:is(:hover,:focus-visible) .slot-arrow { opacity: 1; }
+#vMembers .slot:is(:hover,:focus-visible) .slot-arrow svg { transform: translateX(3px); }
+
+#vMembers .slot-card {
+  width: min(64%, 180px);
+  margin: 3% auto 12%;
+  box-shadow: 0 20px 18px -12px #0009;
+}
+
+#vMembers .slot-cap {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 500 13px/1.4 var(--text);
+  letter-spacing: -.02em;
+  text-align: center;
+  text-transform: none;
+  color: var(--dim);
+}
+
+#vMembers .slot-cap b {
+  margin-bottom: 5px;
+  font: 620 clamp(18px, 1.55vw, 26px)/1.15 var(--disp);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+:is(#vMembers, #vProfile) .empty { color: var(--dim); font: 450 15px/1.6 var(--text); letter-spacing: -.01em; }
+
+/* Profile stage */
+#vProfile .stage { border-right: 1px solid var(--line); }
+
+#vProfile .studio {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #ffffff12 .75px, transparent 1px) center/20px 20px,
+    radial-gradient(ellipse closest-side at 50% 48%, #333b48, #1a1e26 67%, #12151b);
+}
+
+#vProfile .studio::before,
+#vProfile .studio::after {
+  content: "";
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: min(80%, 41vw, 750px);
+  aspect-ratio: 1;
+  border: 1px dashed #ffffff21;
+  border-radius: 50%;
+}
+
+#vProfile .studio::after {
+  height: min(88%, 45vw, 828px);
+  border: 0;
+  background: repeating-conic-gradient(#ffffff42 0 .19deg, transparent .19deg 3deg);
+  mask: radial-gradient(closest-side, transparent 97%, black 97%, black 99.6%, transparent 100%);
+}
+
+#vProfile .stage-anchor { height: min(60%, 34vw, 560px); }
+
+#vProfile .stage-top {
+  justify-content: center;
+  gap: 7px;
+  font: 500 13px/1.4 var(--text);
+  text-transform: none;
+  letter-spacing: -.02em;
+  color: var(--dim);
+}
+
+#vProfile .stage-bot button { height: 34px; }
+#vProfile .stage-bot .switch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 42px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  text-transform: none;
+}
+#vProfile .switch[aria-pressed="true"] { color: var(--accent); }
+
+/* Flat card fallback */
+#vProfile .flat-stage { cursor: default; }
+#vProfile .flip-card { position: absolute; inset: 52px 0 78px; cursor: pointer; }
+#vProfile .printed-back {
+  background: #141416;
+  clip-path: polygon(0 13.1%, 17.5% 0, 100% 0, 100% 100%, 0 100%);
+}
+#vProfile .printed-back[data-body="w"] { background: #d8dce4; }
+#vProfile .printed-back[data-body="g"] { background: #2b2c30; }
+#vProfile .printed-back::before {
+  content: "";
+  position: absolute;
+  inset: 5% 8.3% 77%;
+  background: repeating-linear-gradient(90deg, transparent 0 4%, #b4bfcd 4% 11.11%);
+}
+#vProfile .printed-back canvas { top: 27%; height: 65.6%; border-radius: 0; }
+
+/* Profile sheet and filmstrip */
+#vProfile .sheet { min-width: 0; }
+#vProfile .sheet-bar { text-transform: none; font: 550 14px/1.4 var(--text); letter-spacing: -.02em; }
+
+#vProfile .profile-pager,
+#vProfile .sheet-bar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#vProfile .sheet-bar a { transition: color .2s, border-color .2s; }
+
+#vProfile .profile-pager a {
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+#vProfile .sheet-bar a:is(:hover,:focus-visible) {
+  opacity: 1;
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+#vProfile .sh-role {
+  font: 550 14px/1.5 var(--text);
+  letter-spacing: -.02em;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+#vProfile .sh-name {
+  margin: 0;
+  font: 680 clamp(38px, 4.6vw, 72px)/1.12 var(--disp);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+#vProfile .intro {
+  margin-top: 16px;
+  font: 450 16px/1.7 var(--text);
+  letter-spacing: -.015em;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+#vProfile .spec { margin-top: 24px; border-color: var(--line); }
+#vProfile .spec > div { grid-template-columns: 6em minmax(0, 1fr); padding: 14px 0; }
+#vProfile .spec dt { text-transform: none; font: 550 14px/1.6 var(--text); letter-spacing: -.02em; }
+#vProfile .spec dd { overflow-wrap: anywhere; }
+#vProfile .lnk svg { display: inline-block; }
+#vProfile .lnk:hover { color: var(--accent); }
+#vProfile .sh-block h2 {
+  margin-bottom: 14px;
+  font: 650 20px/1.35 var(--text);
+  letter-spacing: -.04em;
+}
+#vProfile .files, #vProfile .empty { border-color: var(--line); }
+#vProfile .files .ft { font-size: 16px; overflow-wrap: anywhere; }
+#vProfile .files .fd, #vProfile .files .tags {
+  font: 450 13px/1.4 var(--text);
+  color: var(--dim);
+  opacity: 1;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+#vProfile .files a {
+  grid-template-columns: minmax(0,1fr) auto;
+  padding: 15px 0;
+  transition: color .2s;
+}
+#vProfile .files a:is(:hover,:focus-visible) {
+  background: transparent;
+  color: var(--accent);
+}
+
+#vProfile .rack { gap: 8px; }
+#vProfile .mini { width: 68px; color: var(--dim); }
+#vProfile .mini-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 11px/1.35 var(--text);
+  letter-spacing: -.01em;
+}
+#vProfile .mini.on,
+#vProfile .mini:hover { color: var(--accent); }
+#vProfile .mini.on .mini-card {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 1080px) {
+  #vMembers .mgrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+
+@media (min-width: 901px) {
+  #vProfile { min-height: calc(var(--nav) + 360px + var(--rack)); }
+}
+
+@media (max-width: 900px) {
+  #vMembers .mx-head { flex-direction: column; align-items: flex-start; }
+  #vMembers .mx-tools { width: 100%; justify-content: space-between; }
+  #vMembers .seg button { padding: 0 16px; }
+  #vMembers .mgrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #vProfile .stage {
+    height: clamp(320px, 45svh, 540px);
+    border-right: 0;
+  }
+  #vProfile .stage-top, #vProfile .stage-bot { padding-block: 12px; }
+  #vProfile .stage-anchor { height: min(58%, 73vw); }
+  #vProfile .studio::before { height: min(69%, 88vw); }
+  #vProfile .studio::after { height: min(76%, 96vw); }
+  #vProfile .sheet { padding: 20px var(--pad) 48px; }
+  #vProfile .profile-pager a { width: 44px; height: 44px; }
+}
+
+@media (max-width: 600px) {
+  #vMembers .mgrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #vMembers .mx-tools { align-items: stretch; flex-direction: column-reverse; gap: 12px; }
+  #vMembers .mx-search { width: 100%; }
+  #vMembers .mx-search input { font-size: 16px; }
+  #vMembers .seg { width: 100%; }
+  #vMembers .seg button { flex: 1 1 auto; padding: 0 10px; }
+  #vProfile .spec > div { grid-template-columns: 4.6em minmax(0, 1fr); }
+  #vProfile .files a { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  #vProfile .flat-stage .stage-bot { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #vMembers .slot, #vMembers .slot::before, #vMembers .slot-arrow, #vMembers .slot-arrow svg { transition: none; }
+}

@@ -1,0 +1,97 @@
+.section {
+    container-type: inline-size;
+    position: relative;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(50px, 5vw, 84px) clamp(48px, 6vw, 88px);
+    text-align: center;
+}
+
+.section h2 {
+    margin-inline: auto;
+    font: 650 20.2cqi/.98 var(--disp);
+    letter-spacing: -.057em;
+    padding-right: .07em;
+    color: #858e9f;
+    background: linear-gradient(180deg, #b4bdce 8%, #787f90 62%, #3a404d 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.deck {
+    position: relative;
+    height: min(31cqi, 44svh);
+    margin-top: -3.8cqi;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.deck::before {
+    content: "";
+    position: absolute;
+    inset: 18% 3% -20%;
+    background: radial-gradient(ellipse, #000b 15%, #0006 48%, transparent 70%);
+    pointer-events: none;
+}
+
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    aspect-ratio: 3 / 4;
+    border-radius: 4%;
+    outline-offset: 6px;
+}
+
+.card:focus-visible {
+    outline: 3px solid var(--accent);
+    z-index: 11 !important;
+}
+
+.deck:is([data-status="loading"], [data-status="idle"]) .card {
+    background: #181c24;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    font: 600 2.1cqi var(--text);
+    align-content: center;
+}
+
+@media (hover: hover) {
+    .card:hover { z-index: 11 !important; }
+}
+
+.deck[data-status="failed"] .card { filter: drop-shadow(0 4px 10px #0007); }
+.deck[data-status="failed"] .card:is(:hover, :focus-visible) {
+    z-index: 11 !important;
+    translate: 0 -10%;
+}
+
+.all {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    padding-inline: 21px;
+    margin-top: clamp(45px, 9.5cqi, 128px);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: var(--ink);
+    font: 540 15px/1.2 var(--text);
+    letter-spacing: -.025em;
+}
+
+.all:hover { border-color: var(--ink); }
+.all:hover svg { transform: translateX(3px); }
+
+@container (max-width: 509px) {
+    .deck { height: min(41cqi, 47svh); margin-top: -3cqi; }
+    .all { margin-top: clamp(40px, 12cqi, 68px); font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .all, .all svg { transition: border-color .25s, transform .25s; }
+    .deck[data-status="failed"] .card { transition: translate .25s; }
+}

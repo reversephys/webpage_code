@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Digital oscilloscope">
+<defs>
+  <radialGradient id="shade"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="body" x2="0.78" y2="0.88"><stop offset="0.000" stop-color="#8b99b1"/><stop offset="0.167" stop-color="#c2ccdc"/><stop offset="0.333" stop-color="#eaf0fa"/><stop offset="0.500" stop-color="#cfd9ed"/><stop offset="0.667" stop-color="#adb9d1"/><stop offset="0.833" stop-color="#828ca2"/><stop offset="1.000" stop-color="#636d85"/></linearGradient>
+  <linearGradient id="side" x2="0.16" y2="1"><stop offset="0.000" stop-color="#99a9c3"/><stop offset="0.200" stop-color="#505f7b"/><stop offset="0.400" stop-color="#2f3749"/><stop offset="0.600" stop-color="#59637b"/><stop offset="0.800" stop-color="#353c53"/><stop offset="1.000" stop-color="#242d44"/></linearGradient>
+  <linearGradient id="edge" x2="0.45" y2="0.86"><stop offset="0.000" stop-color="#f1f7ff"/><stop offset="0.200" stop-color="#bccde4"/><stop offset="0.400" stop-color="#697b9c"/><stop offset="0.600" stop-color="#222d45"/><stop offset="0.800" stop-color="#919fba"/><stop offset="1.000" stop-color="#2e3c56"/></linearGradient>
+  <linearGradient id="top" x2="1" y2="0.24"><stop offset="0.000" stop-color="#aab6cb"/><stop offset="0.333" stop-color="#f4faff"/><stop offset="0.667" stop-color="#90a1bb"/><stop offset="1.000" stop-color="#798ba6"/></linearGradient>
+  <linearGradient id="black" x2="0.4" y2="0.72"><stop offset="0.000" stop-color="#717c8d"/><stop offset="0.200" stop-color="#282f40"/><stop offset="0.400" stop-color="#111522"/><stop offset="0.600" stop-color="#1c2030"/><stop offset="0.800" stop-color="#3a4358"/><stop offset="1.000" stop-color="#151824"/></linearGradient>
+  <linearGradient id="metal" x2="0.63" y2="0.8"><stop offset="0.000" stop-color="#222b3e"/><stop offset="0.143" stop-color="#f7ffff"/><stop offset="0.286" stop-color="#a8b6d1"/><stop offset="0.429" stop-color="#44526d"/><stop offset="0.571" stop-color="#272c3f"/><stop offset="0.714" stop-color="#a1abc5"/><stop offset="0.857" stop-color="#fff"/><stop offset="1.000" stop-color="#303a59"/></linearGradient>
+  <linearGradient id="dialInk" x2="0.7" y2="0.89"><stop offset="0.000" stop-color="#8c9ab3"/><stop offset="0.250" stop-color="#293140"/><stop offset="0.500" stop-color="#0e1220"/><stop offset="0.750" stop-color="#242937"/><stop offset="1.000" stop-color="#121823"/></linearGradient>
+  <linearGradient id="silver" x2="0.5" y2="0.9"><stop offset="0.000" stop-color="#f6fcff"/><stop offset="0.250" stop-color="#9cabc4"/><stop offset="0.500" stop-color="#757e96"/><stop offset="0.750" stop-color="#e7efff"/><stop offset="1.000" stop-color="#a1adbd"/></linearGradient>
+  <linearGradient id="glass" x2="0.4" y2="0.94"><stop offset="0.000" stop-color="#29364d"/><stop offset="0.333" stop-color="#111932"/><stop offset="0.667" stop-color="#060e1e"/><stop offset="1.000" stop-color="#101b32"/></linearGradient>
+  <linearGradient id="light" x2="1" y2="0"><stop offset="0.000" stop-color="#7c9afb"/><stop offset="0.250" stop-color="#d2f7ff"/><stop offset="0.500" stop-color="#9eb4ff"/><stop offset="0.750" stop-color="#c7f7ff"/><stop offset="1.000" stop-color="#758fff"/></linearGradient>
+  <pattern id="grid" width="20" height="16" patternUnits="userSpaceOnUse">
+    <path d="M0 16V0H20" fill="none" stroke="#7f9fcd" opacity=".56"/>
+  </pattern>
+  <pattern id="vent" width="5" height="80" patternUnits="userSpaceOnUse">
+    <rect width="2.4" height="80" rx="1" fill="#141a2a" stroke="#737f95" stroke-width=".5"/>
+  </pattern>
+  <g id="dial">
+    <circle r="18" cx="-4" cy="4" fill="#223149" opacity=".48"/>
+    <circle r="18" fill="url(#black)"/>
+    <circle r="17" stroke="#969fb0" stroke-width="1.2" stroke-dasharray="1 2.05" fill="none"/>
+    <circle r="18" cx="-5" cy="3" fill="url(#dialInk)" stroke="#232635" stroke-width=".8"/>
+    <circle r="16" cx="-5" cy="3" fill="url(#black)" stroke="#111626"/>
+    <path d="M-15-10l5 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g id="port">
+    <circle r="14" fill="#303746"/>
+    <circle r="13" fill="url(#metal)" stroke="#e9f4ff" stroke-width=".6"/>
+    <rect x="-9" y="-10" width="10" height="21" rx="4" fill="url(#metal)" transform="rotate(-18)"/>
+    <circle r="12" cx="-6" cy="2" fill="url(#silver)" stroke="url(#metal)" stroke-width="2"/>
+    <circle r="9" cx="-6" cy="2" fill="url(#metal)" stroke="#252d40" stroke-width="1.2"/>
+    <circle r="5.8" cx="-6" cy="2" fill="#cad2df" stroke="#fff" stroke-width=".7"/>
+    <circle r="2.9" cx="-6" cy="2" fill="#161c29"/>
+  </g>
+  <g id="switch">
+    <rect x="-10" y="-6" width="21" height="12" rx="3" fill="url(#edge)" stroke="#677188" stroke-width=".8"/>
+    <rect x="-11" y="-5" width="20" height="12" rx="3" fill="url(#silver)" stroke="#586372" stroke-width=".8"/>
+    <rect x="-6" width="10" height="1.3" fill="#4b566d"/>
+  </g>
+  <g id="active">
+    <rect x="-10.5" y="-6" width="21" height="13" rx="3" fill="#354e87" stroke="#182948"/>
+    <rect x="-11.5" y="-4" width="19" height="11" rx="2.5" fill="url(#light)"/>
+  </g>
+  <g id="screw">
+    <circle r="3.5" fill="url(#metal)"/>
+    <path d="M-1.7 0h3.4M0-1.7v3.4" stroke="#0b1122" stroke-width="1.2" transform="rotate(27)"/>
+  </g>
+  <path id="ch1" d="M0 66Q10 16 20 16C43 16 41 112 60 112S79 16 100 16S119 112 140 112S159 16 180 16S199 112 220 112Q230 112 240 64"/>
+  <path id="ch2" d="M0 92C12 92 18 36 30 36S48 92 60 92S78 36 90 36S108 92 120 92S138 36 150 36S168 92 180 92S198 36 210 36S228 92 240 92"/>
+</defs>
+<ellipse cx="300" cy="349" rx="225" ry="27" fill="url(#shade)"/>
+<g transform="matrix(1 .096 0 1 77 83)">
+  <path d="M10 0L68-37Q72-40 81-40H432Q449-40 449-25V162Q449 174 441 179L384 216Z" fill="url(#top)" stroke="#cbd4e2" stroke-width=".6"/>
+  <path d="M380 9L443-37Q449-36 449-24V161Q449 173 441 179L383 217Z" fill="url(#side)"/>
+  <path d="M28-7H391Q399-7 399 7V207M56-29H420Q434-29 434-15V184" stroke="#19273d" stroke-width="1.2" opacity=".75" fill="none"/>
+  <path d="M38-11H386Q406-11 406 5V201" stroke="#c3d0e1" stroke-width=".6" fill="none"/>
+  <g transform="translate(410 27) skewY(-33)">
+    <rect width="30" height="80" fill="url(#vent)"/>
+    <rect y="89" width="30" height="58" fill="url(#vent)"/>
+    <use xlink:href="#screw" x="27" y="-18"/><use xlink:href="#screw" x="27" y="163"/>
+  </g>
+  <g transform="translate(102 -32) skewX(-55)">
+    <rect width="161" height="18" rx="2" fill="url(#vent)" opacity=".67"/>
+    <rect x="172" width="93" height="18" rx="2" fill="url(#vent)" opacity=".67"/>
+  </g>
+  <rect x="20" y="214" width="44" height="15" rx="4" fill="url(#black)"/>
+  <rect x="319" y="214" width="44" height="15" rx="4" fill="url(#black)"/>
+  <rect width="392" height="220" rx="14" fill="url(#edge)" stroke="#5d6b83"/>
+  <rect x="-2" y="1" width="390" height="218" rx="13" fill="url(#body)" stroke="#d9e4fb"/>
+  <rect x="3" y="6" width="380" height="208" rx="9" fill="none" stroke="#67748a" stroke-width=".7"/>
+  <use xlink:href="#screw" x="12" y="15"/><use xlink:href="#screw" x="12" y="204"/>
+  <use xlink:href="#screw" x="372" y="15"/><use xlink:href="#screw" x="372" y="204"/>
+  <rect x="12" y="26" width="256" height="154" rx="9" fill="url(#black)" stroke="#4b526a" stroke-width="1.5"/>
+  <rect x="18" y="31" width="244" height="141" rx="4" fill="url(#glass)" stroke="#0b0c11" stroke-width="3"/>
+  <g transform="translate(20 38)">
+    <rect width="240" height="128" fill="url(#grid)" stroke="#354868"/>
+    <g fill="none">
+      <path d="M0 64H240M120 0V128" stroke="#95baff" stroke-width="1" stroke-dasharray="1 3"/>
+      <path d="M0 64H240M120 0V128" stroke="#7191c0" stroke-width=".5"/>
+      <use xlink:href="#ch2" stroke="#416dfa" stroke-width="8" opacity=".13"/>
+      <use xlink:href="#ch2" stroke="#718cfb" stroke-width="2"/>
+      <use xlink:href="#ch1" stroke="#487dff" stroke-width="12" opacity=".12"/>
+      <use xlink:href="#ch1" stroke="#64adff" stroke-width="5" opacity=".38"/>
+      <use xlink:href="#ch1" stroke="#cefcff" stroke-width="2.3"/>
+    </g>
+    <path d="M0 0H230L0 76Z" fill="#d1dfff" opacity=".04"/>
+    <path d="M0 60l5 4-5 4zM116 0l4 5 4-5zM7 6h15v3H7z" fill="#9ae7ff"/>
+    <rect x="26" y="6" width="13" height="3" fill="#5f7cf8"/>
+  </g>
+  <circle cx="31" cy="198" r="10" fill="url(#black)" stroke="#e6edff" stroke-width=".8"/>
+  <path d="M31 192v6m-3-4a5 5 0 1 0 6 0" stroke="#b8eaff" stroke-width="1.4" fill="none"/>
+  <g transform="translate(0 196)">
+    <use xlink:href="#switch" x="69"/><use xlink:href="#switch" x="98"/><use xlink:href="#switch" x="127"/>
+    <use xlink:href="#switch" x="156"/><use xlink:href="#switch" x="185"/><use xlink:href="#switch" x="214"/>
+    <use xlink:href="#active" x="245"/>
+  </g>
+  <rect x="275" y="14" width="87" height="156" rx="5" fill="#78839b" fill-opacity=".18" stroke="#67748c" stroke-width=".7"/>
+  <path d="M275 86h87M275 117h87M316 119v51" stroke="#78849c" stroke-width=".7"/>
+  <g transform="translate(321 49)">
+    <circle r="31" fill="none" stroke="#202841" stroke-width="4" stroke-dasharray="1 3"/>
+    <use xlink:href="#dial" transform="scale(1.45)"/>
+  </g>
+  <use xlink:href="#active" x="293" y="101"/><use xlink:href="#switch" x="320" y="101"/><use xlink:href="#switch" x="347" y="101"/>
+  <use xlink:href="#dial" x="298" y="144"/><use xlink:href="#dial" x="341" y="144"/>
+  <path d="M285 175h16m33 0h16" stroke="#30466e" stroke-width="3"/>
+  <use xlink:href="#port" x="297" y="192"/><use xlink:href="#port" x="343" y="192"/>
+</g>
+</svg>

@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <g id="pl">
+      <path d="M2.09,48c.02-.12.13-.1.21-.12.75-.25,1.24-.31,1.98-.72,2.91-1.6,3.82-4.09,3.93-7.28.22-6.81-.08-13.79-.07-20.63.01-3.64-.37-8.27,1.06-11.65,4.24-10.05,19.44-10.1,24.05-.41.02.04.05.07.09.08l7.53,2.4c.13.04.15.22.02.28l-6.44,3.1s-.07.05-.08.1c-.08.29,0,1.16-.03,1.43-.37,5.54-4.26,10.09-9.64,11.34-3.13.73-6.17.13-9.28.37-.07,0-.14.02-.21.03s-.12.08-.12.15v21.36s-.02.08-.04.11h0s-.07.04-.11.04H2.09ZM25.57,18.13c1.22-1.21,1.84-3.19,1.86-4.87.07-7.69-9.39-9.02-11.8-2.93-.28.71-.44,1.87-.46,2.22-.16,2.23-.28,4.8-.07,6.96.02.2.03.32.27.33,0,0,7.59.89,10.2-1.7Z"/>
+      <path d="M34.33,21.12c.11,5.18.02,10.45,0,15.64,0,1.48-.08,3.1,0,4.56,0,.08.05.47.06.54.02.13.63.15.65.15l10.87-.06-3.33,6.05h-25.93l2.05-.44c6.26-1.69,10.74-7.45,11.02-13.92.1-2.26.02-4.7-.05-6.97,0-.16,0-.78.06-.93.08-.19,1.23-.98,1.49-1.21,1.2-1.06,2.4-2.43,3.1-3.88"/>
+    </g>
+    <linearGradient id="face" x1="0" y1=".13" x2="1" y2=".65">
+      <stop stop-color="#2c406e"/>
+      <stop offset=".22" stop-color="#1d2e53"/>
+      <stop offset=".5" stop-color="#182342"/>
+      <stop offset=".88" stop-color="#101a38"/>
+      <stop offset="1" stop-color="#202e54"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1=".74" x2="1" y2=".36">
+      <stop stop-color="#101b38"/>
+      <stop offset=".15" stop-color="#222e50"/>
+      <stop offset=".59" stop-color="#080f26"/>
+      <stop offset=".64" stop-color="#42537b"/>
+      <stop offset=".68" stop-color="#293a63"/>
+      <stop offset=".78" stop-color="#142248"/>
+      <stop offset=".98" stop-color="#334266"/>
+      <stop offset="1" stop-color="#131f3c"/>
+    </linearGradient>
+    <linearGradient id="satin" x1=".1" x2=".92" y2="1">
+      <stop stop-color="#ecf4ff"/>
+      <stop offset=".24" stop-color="#fcfdff"/>
+      <stop offset=".57" stop-color="#bbc7dc"/>
+      <stop offset=".74" stop-color="#a1b0ce"/>
+      <stop offset=".95" stop-color="#d2dbef"/>
+      <stop offset="1" stop-color="#f6f8ff"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1=".08" x2=".88" y2=".73">
+      <stop stop-color="#aabbdb"/>
+      <stop offset=".18" stop-color="#fff"/>
+      <stop offset=".37" stop-color="#8391ac"/>
+      <stop offset=".57" stop-color="#414d6a"/>
+      <stop offset=".8" stop-color="#b1c1df"/>
+      <stop offset=".92" stop-color="#f9faff"/>
+      <stop offset="1" stop-color="#606f8f"/>
+    </linearGradient>
+    <linearGradient id="turned" x1="0" x2="1" y1=".75" y2=".23">
+      <stop stop-color="#273752"/>
+      <stop offset=".13" stop-color="#7281a5"/>
+      <stop offset=".25" stop-color="#3a4a6c"/>
+      <stop offset=".58" stop-color="#27314c"/>
+      <stop offset=".73" stop-color="#b3c0db"/>
+      <stop offset=".82" stop-color="#5c6b8c"/>
+      <stop offset=".95" stop-color="#394866"/>
+      <stop offset="1" stop-color="#a0abbd"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2=".7" y2="1">
+      <stop stop-color="#4a5368"/>
+      <stop offset=".58" stop-color="#263044"/>
+      <stop offset="1" stop-color="#11172b"/>
+    </linearGradient>
+    <linearGradient id="terminal">
+      <stop stop-color="#445778"/>
+      <stop offset=".16" stop-color="#a1b4d3"/>
+      <stop offset=".57" stop-color="#eff4ff"/>
+      <stop offset=".9" stop-color="#bccde6"/>
+      <stop offset="1" stop-color="#677492"/>
+    </linearGradient>
+    <pattern id="grain" width="10" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 .5h10M0 4h10" stroke="#fff" opacity=".24" stroke-width=".65"/>
+      <path d="M0 1.6h10M0 5.4h10" stroke="#223551" opacity=".17" stroke-width=".6"/>
+    </pattern>
+    <rect id="board" x="-215" y="-164" width="430" height="328" rx="32"/>
+    <rect id="socket" x="-31" y="-143" width="62" height="15" rx="7.5"/>
+    <g id="fastener">
+      <circle r="13.5" fill="#071023" stroke="#6985b3"/>
+      <circle r="11" fill="url(#turned)"/>
+      <circle r="10" cx="-1.2" cy="-1.8" fill="url(#chrome)"/>
+      <circle r="7.8" cx="-1.2" cy="-1.8" fill="url(#satin)"/>
+      <path transform="translate(-1.2 -1.8)" d="M-4 0l2-3.5h4L4 0 2 3.5h-4Z" fill="#0c1427" stroke="#535f79"/>
+    </g>
+    <g id="contact">
+      <rect x="-10" y="-6.4" width="20" height="12.8" rx="3.5" fill="#070f21"/>
+      <rect x="-10" y="-7.5" width="19" height="12" rx="3" fill="url(#satin)" stroke="url(#chrome)"/>
+      <circle cx="-3" cy="-1.5" r="3.9" fill="#0c1733" stroke="#6a7aa2" stroke-width="1.2"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#contact" x="-194"/>
+      <use xlink:href="#contact" transform="translate(194 0) scale(-1 1)"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#pair" y="-90"/>
+      <use xlink:href="#pair" y="-70"/>
+      <use xlink:href="#pair" y="-50"/>
+      <use xlink:href="#pair" y="-30"/>
+      <use xlink:href="#pair" y="-10"/>
+      <use xlink:href="#pair" y="10"/>
+      <use xlink:href="#pair" y="30"/>
+      <use xlink:href="#pair" y="50"/>
+      <use xlink:href="#pair" y="70"/>
+      <use xlink:href="#pair" y="90"/>
+    </g>
+    <g id="pad">
+      <rect width="13" height="7.2" rx="1.2" fill="#060c1d"/>
+      <rect x="-1.1" y="-1.75" width="12.6" height="7" rx="1.2" fill="url(#chrome)"/>
+      <rect x="1.4" y="-1.75" width="7.2" height="7" fill="#1a2033"/>
+    </g>
+    <g id="bank">
+      <use xlink:href="#pad"/>
+      <use xlink:href="#pad" y="11"/>
+      <use xlink:href="#pad" y="22"/>
+      <use xlink:href="#pad" y="33"/>
+    </g>
+    <g id="pin">
+      <path d="M0 0h4.5v26H0Z" fill="#0a1222"/>
+      <path d="M0 0h4v24H0Z" fill="url(#terminal)"/>
+      <path d="M0 12h4v6H0Z" fill="#323e59"/>
+      <path d="M0 19h4v2H0Z" fill="#fff"/>
+    </g>
+    <g id="pins">
+      <use xlink:href="#pin"/>
+      <use xlink:href="#pin" x="8"/>
+      <use xlink:href="#pin" x="16"/>
+      <use xlink:href="#pin" x="24"/>
+    </g>
+    <g id="leads">
+      <use xlink:href="#pins" x="-62" y="62"/>
+      <use xlink:href="#pins" x="-30" y="62"/>
+      <use xlink:href="#pins" x="2" y="62"/>
+      <use xlink:href="#pins" x="34" y="62"/>
+    </g>
+    <g id="switch">
+      <rect x="-28" y="-28" width="56" height="56" rx="9" fill="#010720" stroke="#849cd1"/>
+      <rect x="-30" y="-31" width="54" height="54" rx="8" fill="#060c1b"/>
+      <rect x="-33" y="-36" width="54" height="54" rx="8" fill="url(#satin)" stroke="url(#chrome)" stroke-width="2"/>
+      <circle cx="-6" cy="-9" r="21.5" fill="#090f1c" stroke="#7e8fb1"/>
+      <path d="M-26-19h35l4 7a19.3 19.3 0 0 1-33.5 15Z" fill="url(#turned)"/>
+      <circle cx="-11" cy="-17" r="19.5" fill="url(#chrome)" stroke="#243150"/>
+      <circle cx="-11" cy="-17" r="17" fill="url(#satin)" stroke="#fff"/>
+      <circle cx="-11" cy="-17" r="13.5" fill="none" stroke="#5a7095" stroke-width=".9" opacity=".8"/>
+      <path d="M-26 10h.1m39-39h.1m0 39h.1" stroke="#203052" stroke-width="5.3" stroke-linecap="round"/>
+    </g>
+    <g id="chip">
+      <use xlink:href="#pins" transform="translate(-34 13) rotate(-90)"/>
+      <use xlink:href="#pins" transform="translate(34 -15) rotate(90)"/>
+      <rect x="-24" y="-18" width="48" height="36" rx="4" fill="#060b16"/>
+      <rect x="-28" y="-24" width="48" height="36" rx="4" fill="url(#ceramic)" stroke="#747e99"/>
+      <circle cx="-20" cy="-16" r="3" fill="#090e20"/>
+    </g>
+    <g id="routes" fill="none" stroke="#668fdb" stroke-width="1.45" stroke-linejoin="round">
+      <path d="M-184-90h26l13-13h47l19 19h29m-134 14h30l28-28h25l20 20h19m-122 28h36l23-23h53m-112 43h16l12-12h35l26-26h22m-111 58h27l22-22h37l15-15h23m-124 57h42l30-30h42m-114 50h18l28-28h32l15-15h32m-125 63h24l36-36h41m-101 56h38l43-43h35m-116 63h28l51-51h27"/>
+      <path d="M-171-111v19m-6-29 13 13v33M-38-144h-87l-14 14m101-8h-82l-16 16m103-9h-79l-16 16h-20m102 27-20-20h-24l-23-23m76 50v-11l-22-22h-20l-20-20m69 52v-15l-24-24h-18l-15-15m64 56v-30l-9-9"/>
+      <path d="M-171 111v-11l24-24h35l30-30m-59 83h-15l-21-21v-7m155-21v14l-25 25v21m12-63v21l-21 21v23m13-70v22l-23 23v24m16-62v15l-24 24v24m16-63v16l-21 21h-21l-22 22h-24m83-56v13l-14 14h-33l-20 20m60-50v14l-10 10h-39l-17 17h-18"/>
+      <path d="M-167 102h42m10-49h27m-22-108h30m-20-49h56m-91-17h32m12 247h24m-93-107h38" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".1 7"/>
+    </g>
+  </defs>
+
+  <g transform="matrix(.85 .396 -.54 .78 300 286)">
+    <!-- Laminated edge and satin solder mask. -->
+    <use xlink:href="#board" x="11" y="17" fill="#0b1229" stroke="#080e28" stroke-width="2"/>
+    <use xlink:href="#board" x="9.5" y="14.7" fill="url(#edge)" stroke="#535f86"/>
+    <use xlink:href="#board" x="5" y="7.7" fill="url(#edge)" stroke="#070e2c" stroke-width="2"/>
+    <use xlink:href="#board" x="3.8" y="5.8" fill="url(#edge)" stroke="#768eb7" stroke-width="1.2"/>
+    <use xlink:href="#board" fill="url(#face)" stroke="#101d37" stroke-width="4"/>
+    <use xlink:href="#board" fill="none" stroke="#a8bded" stroke-width="1.7"/>
+    <rect x="-208" y="-157" width="416" height="314" rx="26" fill="none" stroke="#7e9ee3" stroke-width="1" opacity=".58"/>
+    <g opacity=".64">
+      <use xlink:href="#routes"/>
+      <use xlink:href="#routes" transform="scale(-1 1)"/>
+    </g>
+    <use xlink:href="#socket" fill="#060b20" stroke="#080e21" stroke-width="8"/>
+    <use xlink:href="#socket" fill="#050b1a" stroke="url(#satin)" stroke-width="4"/>
+    <path d="M-27-131v-3a5 5 0 0 1 5-5h43l5 4h-48Z" fill="#354166"/>
+    <use xlink:href="#fastener" x="-182" y="-132"/>
+    <use xlink:href="#fastener" x="182" y="-132"/>
+    <use xlink:href="#fastener" x="-182" y="132"/>
+    <use xlink:href="#fastener" x="182" y="132"/>
+    <use xlink:href="#row"/>
+
+    <!-- Passive components, two tactile switches and a shielding can. -->
+    <use xlink:href="#bank" transform="translate(-58 -137) rotate(90)"/>
+    <use xlink:href="#bank" transform="translate(98 -137) rotate(90)"/>
+    <use xlink:href="#bank" transform="translate(-114 115) rotate(90)"/>
+    <use xlink:href="#bank" transform="translate(-114 134) rotate(90)"/>
+    <use xlink:href="#chip" x="-131" y="-37"/>
+    <use xlink:href="#chip" x="123" y="126"/>
+    <rect x="-161" y="14" width="59" height="67" rx="7" fill="#071125" stroke="#7191c2"/>
+    <rect x="-163" y="11" width="57" height="67" rx="7" fill="url(#turned)"/>
+    <rect x="-167" y="5" width="57" height="67" rx="7" fill="url(#satin)" stroke="url(#chrome)" stroke-width="2.4"/>
+    <rect x="-166" y="6" width="55" height="65" rx="6" fill="url(#grain)"/>
+    <path d="M-158 15h38v47h-38Z" stroke="#697c9d" stroke-width="1.4" fill="none"/>
+    <path d="M-155 16h.1m33 0h.1m0 44h.1m-33 0h.1" stroke="#717e9b" stroke-width="5" stroke-linecap="round"/>
+    <use xlink:href="#switch" x="137" y="-36"/>
+    <use xlink:href="#switch" x="137" y="53"/>
+    <g stroke-linecap="round" stroke-width="7" stroke-dasharray="8 8">
+      <path d="M-151-90h42" stroke="#041128" stroke-width="11"/>
+      <path d="M-152-92h42" stroke="#778ffc"/>
+      <path d="M-152-92h10" stroke="#e7fcff"/>
+    </g>
+    <!-- Recessed package and machined heat spreader. -->
+    <rect x="-83" y="-76" width="177" height="169" rx="18" fill="#05081c" opacity=".71"/>
+    <use xlink:href="#leads"/>
+    <use xlink:href="#leads" transform="rotate(90)"/>
+    <use xlink:href="#leads" transform="rotate(180)"/>
+    <use xlink:href="#leads" transform="rotate(270)"/>
+    <rect x="-73" y="-73" width="146" height="146" rx="11" fill="#10182b" stroke="#111321" stroke-width="2"/>
+    <rect x="-76" y="-77" width="146" height="146" rx="10" fill="url(#ceramic)" stroke="#7685a4" stroke-width="1.6"/>
+    <rect x="-70" y="-71" width="134" height="134" rx="9" fill="#111d32" stroke="#0b1224" stroke-width="1"/>
+    <rect x="-68" y="-69" width="130" height="130" rx="9" fill="url(#turned)" stroke="#111e37" stroke-width="2"/>
+    <rect x="-71" y="-74" width="130" height="130" rx="10" fill="url(#chrome)" stroke="#e7f5ff" stroke-width="1.7"/>
+    <rect x="-67" y="-70" width="122" height="122" rx="7.5" fill="url(#satin)" stroke="#8391ad" stroke-width="1.25"/>
+    <rect x="-67" y="-70" width="122" height="122" rx="7.5" fill="url(#grain)"/>
+    <circle cx="-55" cy="-58" r="3.7" fill="#7585a1" stroke="#fff"/>
+    <g transform="translate(-46 -49) scale(1.67)">
+      <use xlink:href="#pl" y=".9" fill="#fff"/>
+      <use xlink:href="#pl" fill="#1c2948" stroke="#0d1631" stroke-width=".55"/>
+    </g>
+    <use xlink:href="#bank" transform="translate(62 116)"/>
+    <use xlink:href="#bank" transform="translate(-68 116)"/>
+    <!-- Small oval port along the lower edge. -->
+    <rect x="-43" y="119" width="86" height="45" rx="5" fill="#050c22" stroke="#6d81ab" stroke-width="2"/>
+    <path d="M-39 164l-15-25V107h76l18 27v30Z" fill="url(#turned)"/>
+    <rect x="-55" y="105" width="79" height="39" rx="4" fill="url(#satin)" stroke="url(#chrome)" stroke-width="2"/>
+    <path d="M-49 129h66" stroke="#53607e" stroke-width="7" stroke-dasharray="7 22"/>
+    <rect x="-55" y="105" width="79" height="39" rx="4" fill="url(#grain)"/>
+  </g>
+  <g transform="matrix(.85 .396 0 1 211.44 413.92)">
+    <rect x="-39" y="-23" width="78" height="23" rx="11.5" fill="url(#chrome)" stroke="#33425c"/>
+    <rect x="-36" y="-20" width="72" height="17" rx="8.5" fill="#080e1b" stroke="#a4b7d9"/>
+    <rect x="-25" y="-13" width="50" height="4.5" rx="2" fill="#495571"/>
+    <path d="M-21-12h42" stroke="#e5efff" stroke-width="1.7" stroke-dasharray="2 3"/>
+  </g>
+</svg>

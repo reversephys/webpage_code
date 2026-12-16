@@ -104,7 +104,7 @@ export default function StaffPage() {
                     </Link>
                 </div>
                 <p className="text-gray-500 dark:text-gray-400 font-sans text-sm mb-8 tracking-wide">
-                    스태프 전용 업무 일지와 내부 논의를 위한 페이지입니다.
+                    Work logs and internal discussions for staff.
                 </p>
 
                 {/* Search bar */}

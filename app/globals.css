@@ -1,44 +1,88 @@
 @import "tailwindcss";
+@import "./sdcard.css" layer(components);
+@import "./shell.css" layer(components);
 @plugin "@tailwindcss/typography";
 
+/* The site is dark only: `dark:` utilities follow the class on <html>, not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
+  --bg: #0d0f12;
+  --ink: #f4f6fa;
+  --accent: #b6c5ff;
+  --dim: #a9b0bd;
+  --faint: #8d96a7;
+  --line: rgb(220 229 248 / 14%);
+  --pad: clamp(22px, 5vw, 112px);
+  --nav: clamp(68px, 5vw, 80px);
+  --rack: 96px;
+  --disp: var(--font-inter), "Pretendard Variable", Pretendard, sans-serif;
+  --text: var(--font-inter), "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --ko: "Pretendard Variable", Pretendard, var(--font-inter), system-ui, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
-  --font-eczar: var(--font-eczar);
+  --font-sans: var(--text);
+  --font-serif: var(--disp);
+  --font-mono: var(--mono);
+  --font-eczar: var(--disp);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Pages that still use Tailwind grays get the same cool grays as the ink. */
+@theme {
+  --color-gray-50: #f5f7fc;
+  --color-gray-100: #ebeff6;
+  --color-gray-200: #d6dbe4;
+  --color-gray-300: #b8c0ce;
+  --color-gray-400: #9ca5b5;
+  --color-gray-500: #80899b;
+  --color-gray-600: #535b69;
+  --color-gray-700: #353a45;
+  --color-gray-800: #252932;
+  --color-gray-900: #16191e;
+  --color-gray-950: #0d0f12;
 }
 
-/*
- * Serif headings keep the display cut (Playfair Display); `font-serif` running
- * text uses the text cut. Left outside the cascade layers on purpose, so it
- * also reaches headings that carry the `font-serif` utility themselves.
- */
-.font-serif:is(h1, h2, h3, h4, h5, h6),
-.font-serif :is(h1, h2, h3, h4, h5, h6):not(.font-sans, .font-mono, .font-eczar) {
-  font-family: var(--font-playfair-display), serif;
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
   /* Korean: wrap between words, not in the middle of one. */
   word-break: keep-all;
   overflow-wrap: break-word;
-  /* Playfair defaults to old-style figures, which makes versions and model
-     names (2.7.6, B210, n78) sit at uneven heights. */
   font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--ink);
+  color: #060606;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  :root { --nav: 64px; }
+}
+@media (max-width: 360px) {
+  :root { --pad: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
